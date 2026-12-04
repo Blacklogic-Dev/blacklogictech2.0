@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlackLogic Network Intelligence Administration (adminet.html)</title>
+<meta name="description" content="BlackLogic Network Intelligence Administration for procurement publication, subcontracting applications, financial documentation, and supplier communication.">
+<meta name="author" content="BlackLogic Technologies Pty Ltd">
+<meta name="theme-color" content="#050505">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050505;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+#neuronCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.45;
+}
+
+.auth-wrapper,
+#dashboardContent,
+.modal-overlay,
+.toast-notice,
+.network-overlay {
+    position: relative;
+    z-index: 1;
+}
+
+.modal-overlay,
+.network-overlay {
+    z-index: 1000;
+}
+
+.toast-notice {
+    z-index: 2000;
+}
+
+/* AUTHENTICATION */
+.auth-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: radial-gradient(circle at center, rgba(0,200,215,.08), transparent 55%), #050505;
+}
+
+.auth-card {
+    background: rgba(12, 12, 12, 0.94);
+    border: 1px solid rgba(0,200,215,.25);
+    border-radius: 20px;
+    width: min(440px, 100%);
+    padding: 35px 30px;
+    box-shadow: 0 0 35px rgba(0,0,0,.65);
+    text-align: center;
+}
+
+.auth-card .brand-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(0,200,215,.08);
+    border: 1px solid rgba(0,200,215,.25);
+    display: grid;
+    place-items: center;
+    color: #00c8d7;
+    font-size: 1.4rem;
+    margin: 0 auto 16px;
+}
+
+.auth-card h2 {
+    font-size: 1.18rem;
+    color: #fff;
+    margin-bottom: 6px;
+}
+
+.auth-card p {
+    font-size: .78rem;
+    color: #888;
+    margin-bottom: 24px;
+}
+
+.auth-form .field {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.auth-form label {
+    display: block;
+    font-size: .78rem;
+    color: #ccc;
+    margin-bottom: 8px;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 13px 15px;
+    background: #151515;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px;
+    color: #fff;
+    font-size: .88rem;
+    outline: none;
+    transition: .3s ease;
+}
+
+.auth-form input:focus {
+    border-color: rgba(0,200,215,.55);
+    box-shadow: 0 0 0 3px rgba(0,200,215,.06);
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background: #00c8d7;
+    color: #000;
+    font-weight: 700;
+    font-size: .88rem;
+    cursor: pointer;
+    transition: .3s ease;
+    margin-top: 10px;
+}
+
+.auth-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,200,215,.25);
+}
+
+.auth-error {
+    display: none;
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(255,87,87,.1);
+    border: 1px solid rgba(255,87,87,.3);
+    color: #ff5757;
+    font-size: .75rem;
+    border-radius: 8px;
+}
+
+#dashboardContent {
+    display: none;
+}
+
+/* HEADER */
+header {
+    padding: 18px 30px;
+    background: rgba(8, 8, 8, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,200,215,.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon-hdr {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00c8d7;
+    background: rgba(0,200,215,.08);
+    border: 1px solid rgba(0,200,215,.25);
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-text strong {
+    font-size: .95rem;
+    letter-spacing: .6px;
+}
+
+.brand-text span {
+    font-size: .66rem;
+    color: #888;
+    letter-spacing: 1px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cloud-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .74rem;
+    color: #00c8d7;
+    background: rgba(0,200,215,.07);
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(0,200,215,.2);
+}
+
+.pulse {
+    width: 8px;
+    height: 8px;
+    background: #00c8d7;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #00c8d7;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+.logout-btn {
+    background: #151515;
+    color: #ff5757;
+    border: 1px solid rgba(255,87,87,.25);
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: .75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.logout-btn:hover {
+    background: rgba(255,87,87,.12);
+}
+
+.dashboard-container {
+    max-width: 1340px;
+    margin: 24px auto 60px;
+    padding: 0 24px;
+}
+
+/* BANNER & FLYERS */
+.welcome-banner {
+    background: linear-gradient(120deg, rgba(0, 136, 255, 0.14), rgba(0, 200, 215, 0.08), rgba(12, 12, 12, 0.95));
+    border: 1px solid rgba(0,200,215,.28);
+    border-radius: 18px;
+    padding: 22px 26px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.welcome-banner h1 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.welcome-banner p {
+    font-size: .8rem;
+    color: #9fb8c2;
+    margin-top: 4px;
+}
+
+.banner-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.flyers-section {
+    background: rgba(12, 12, 12, 0.92);
+    border: 1px solid rgba(0,200,215,.18);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+.flyers-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.flyers-header h2 {
+    font-size: .98rem;
+    color: #00c8d7;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.flyers-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+}
+
+.flyer-card {
+    background: #111;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: .25s ease;
+}
+
+.flyer-card:hover {
+    border-color: rgba(0,200,215,.45);
+    transform: translateY(-2px);
+}
+
+.flyer-thumb {
+    width: 100%;
+    height: 122px;
+    object-fit: cover;
+    background: #171717;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.flyer-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.flyer-tag {
+    font-size: .64rem;
+    color: #00c8d7;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    font-weight: 700;
+}
+
+.flyer-title {
+    font-size: .84rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+}
+
+.flyer-desc {
+    font-size: .72rem;
+    color: #9aa5b1;
+    line-height: 1.45;
+    flex: 1;
+}
+
+.flyer-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.flyer-link-btn {
+    font-size: .7rem;
+    font-weight: 600;
+    color: #00c8d7;
+    text-decoration: none;
+    background: rgba(0,200,215,.09);
+    border: 1px solid rgba(0,200,215,.25);
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.flyer-link-btn:hover {
+    background: rgba(0,200,215,.18);
+}
+
+/* 4 MAIN ADMIN MODULES NAV */
+.primary-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    background: rgba(12, 12, 12, 0.92);
+    border: 1px solid rgba(0,200,215,.18);
+    border-radius: 16px;
+    padding: 10px;
+    margin-bottom: 22px;
+}
+
+.nav-tab-btn {
+    background: #121212;
+    border: 1px solid rgba(255,255,255,.06);
+    color: #9aa5b1;
+    padding: 13px 14px;
+    border-radius: 11px;
+    font-size: .8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.nav-tab-btn:hover {
+    color: #fff;
+    border-color: rgba(0,200,215,.35);
+}
+
+.nav-tab-btn.active {
+    background: rgba(0,200,215,.14);
+    color: #00c8d7;
+    border-color: #00c8d7;
+}
+
+/* METRICS */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.metric-card {
+    background: rgba(12, 12, 12, 0.92);
+    border: 1px solid rgba(0,200,215,.15);
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.metric-info h3 {
+    font-size: .72rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.metric-info .count {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #00c8d7;
+    line-height: 1;
+}
+
+.metric-info p {
+    font-size: .72rem;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+.metric-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(0,200,215,.08);
+    border: 1px solid rgba(0,200,215,.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00c8d7;
+    font-size: 1.15rem;
+}
+
+.section-panel {
+    display: none;
+}
+
+.section-panel.active {
+    display: block;
+}
+
+.panel-card {
+    background: rgba(12, 12, 12, 0.92);
+    border: 1px solid rgba(0,200,215,.16);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.panel-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.panel-card-header h2 {
+    font-size: 1rem;
+    color: #00c8d7;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field.full {
+    grid-column: 1 / -1;
+}
+
+.form-field label {
+    font-size: .74rem;
+    color: #bbb;
+    font-weight: 500;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 13px;
+    background: #151515;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 10px;
+    color: #fff;
+    font-size: .83rem;
+    outline: none;
+    transition: .25s ease;
+}
+
+.form-control:focus {
+    border-color: rgba(0,200,215,.55);
+    box-shadow: 0 0 0 3px rgba(0,200,215,.06);
+}
+
+.capability-chips {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.cap-option {
+    background: #151515;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px;
+    padding: 9px 11px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    font-size: .76rem;
+    color: #ccc;
+}
+
+.cap-option input {
+    margin-top: 3px;
+    accent-color: #00c8d7;
+}
+
+/* LISTS & BADGES */
+.inbox-card {
+    background: rgba(12, 12, 12, 0.92);
+    border: 1px solid rgba(0,200,215,.15);
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.inbox-item {
+    display: grid;
+    grid-template-columns: 150px 1.4fr 1.8fr 150px 36px;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+    cursor: pointer;
+    transition: .2s ease;
+    gap: 12px;
+}
+
+.inbox-item:last-child {
+    border-bottom: none;
+}
+
+.inbox-item:hover {
+    background: rgba(0,200,215,.04);
+}
+
+.item-date {
+    font-size: .73rem;
+    color: #00c8d7;
+    font-weight: 600;
+}
+
+.item-sender {
+    font-size: .84rem;
+    font-weight: 600;
+    color: #eee;
+}
+
+.item-sender small {
+    display: block;
+    font-size: .7rem;
+    color: #888;
+    font-weight: 400;
+}
+
+.item-subject {
+    font-size: .8rem;
+    color: #bbb;
+}
+
+.item-subject small {
+    display: block;
+    font-size: .72rem;
+    color: #888;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: .66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+    text-align: center;
+}
+
+.badge-draft { background: rgba(255,193,7,.13); color: #ffc107; border: 1px solid rgba(255,193,7,.35); }
+.badge-ready { background: rgba(139,92,246,.15); color: #b794f4; border: 1px solid rgba(139,92,246,.35); }
+.badge-published { background: rgba(46,204,113,.15); color: #2ecc71; border: 1px solid rgba(46,204,113,.35); }
+.badge-locked { background: rgba(255,87,87,.14); color: #ff6b6b; border: 1px solid rgba(255,87,87,.35); }
+.badge-info { background: rgba(0,200,215,.14); color: #00c8d7; border: 1px solid rgba(0,200,215,.35); }
+
+.empty-state {
+    padding: 42px 20px;
+    text-align: center;
+    color: #777;
+}
+
+.empty-state i {
+    font-size: 2rem;
+    color: #00c8d7;
+    margin-bottom: 10px;
+}
+
+/* FINANCIAL SUMMARY BOX */
+.fin-summary-box {
+    background: #101316;
+    border: 1px solid rgba(0,200,215,.28);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.fin-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    font-size: .84rem;
+}
+
+.fin-row:last-child {
+    border-bottom: none;
+}
+
+.fin-row.highlight {
+    font-size: .95rem;
+    font-weight: 700;
+    color: #00c8d7;
+    padding-top: 12px;
+}
+
+.checklist-box {
+    background: #111;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 14px;
+    padding: 16px;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: .78rem;
+    padding: 5px 0;
+    color: #d0d7de;
+}
+
+.checklist-item i.ok { color: #2ecc71; }
+.checklist-item i.no { color: #ff6b6b; }
+
+/* BUTTONS */
+.action-btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 26px;
+    font-size: .78rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.action-btn:hover { transform: translateY(-1px); }
+.btn-primary { background: #00c8d7; color: #000; }
+.btn-secondary { background: #181a1f; color: #fff; border: 1px solid rgba(255,255,255,.15); }
+.btn-whatsapp { background: #25D366; color: #000; }
+.btn-email { background: #00c8d7; color: #000; }
+.btn-danger { background: rgba(255,87,87,.14); color: #ff6b6b; border: 1px solid rgba(255,87,87,.4); }
+
+/* NETWORK INTELLIGENCE OVERLAY */
+.network-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 9, 0.94);
+    backdrop-filter: blur(12px);
+    overflow-y: auto;
+    padding: 28px 20px;
+}
+
+.network-overlay-card {
+    max-width: 1180px;
+    margin: 0 auto;
+    background: #0c0e12;
+    border: 1px solid rgba(0,200,215,.35);
+    border-radius: 22px;
+    padding: 26px;
+}
+
+/* PRINTABLE CONTRACT MODAL */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.85);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-card {
+    background: #0c0c0c;
+    border: 1px solid rgba(0,200,215,.3);
+    border-radius: 20px;
+    width: min(860px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-body {
+    padding: 22px;
+}
+
+.contract-sheet {
+    background: #fff;
+    color: #111;
+    border-radius: 12px;
+    padding: 28px;
+    font-size: .84rem;
+    line-height: 1.6;
+}
+
+.contract-sheet h3 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+    color: #0b192c;
+}
+
+.contract-sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #ccc;
+}
+
+.sig-line {
+    border-bottom: 1px solid #333;
+    height: 36px;
+    margin-bottom: 6px;
+}
+
+.toast-notice {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #0c0c0c;
+    border: 1px solid #00c8d7;
+    color: #fff;
+    padding: 13px 18px;
+    border-radius: 12px;
+    font-size: .82rem;
+    display: none;
+    align-items: center;
+    gap: 10px;
+}
+
+footer {
+    padding: 24px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,.06);
+    color: #666;
+    font-size: .75rem;
+}
+
+@media (max-width: 1100px) {
+    .flyers-grid { grid-template-columns: repeat(2, 1fr); }
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .primary-nav { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 760px) {
+    .flyers-grid,
+    .metrics-grid,
+    .primary-nav,
+    .form-grid,
+    .form-grid-2,
+    .capability-chips,
+    .contract-sig-grid { grid-template-columns: 1fr; }
+    .inbox-item { grid-template-columns: 1fr auto; }
+    .item-date, .item-subject { display: none; }
+}
+
+@media print {
+    body * { visibility: hidden; }
+    #contractPrintArea, #contractPrintArea * { visibility: visible; }
+    #contractPrintArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #fff !important;
+        color: #000 !important;
+    }
+    .no-print { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="neuronCanvas" aria-hidden="true"></canvas>
+
+<!-- AUTHENTICATION -->
+<div class="auth-wrapper" id="authSection">
+    <div class="auth-card">
+        <div class="brand-icon"><i class="fas fa-network-wired"></i></div>
+        <h2>BlackLogic Network Intelligence</h2>
+        <p>Authenticate with BlackLogic administrator credentials to open Adminet.</p>
+        <form class="auth-form" id="loginForm">
+            <div class="field">
+                <label for="adminEmail">Administrator Email</label>
+                <input type="email" id="adminEmail" placeholder="admin@blacklogic.com" required autocomplete="email">
+            </div>
+            <div class="field">
+                <label for="adminPassword">Password</label>
+                <input type="password" id="adminPassword" placeholder="••••••••••••" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="auth-btn" id="loginBtn">Authenticate Adminet</button>
+            <div class="auth-error" id="authError">Invalid administrator credentials or authentication failure.</div>
+        </form>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboardContent">
+    <header>
+        <div class="brand">
+            <div class="brand-icon-hdr"><i class="fas fa-shield-halved"></i></div>
+            <div class="brand-text">
+                <strong>BLACKLOGIC · Administration · Network Intelligence</strong>
+                <span>INTERNAL SUBCONTRACTING &amp; PROCUREMENT ADMINISTRATION</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="cloud-status"><div class="pulse"></div><span>Firebase Cloud Connected</span></div>
+            <button type="button" class="action-btn btn-primary" onclick="openNetworkOverlay()">
+                <i class="fas fa-layer-group"></i> Network Intelligence Overlay
+            </button>
+            <button type="button" class="logout-btn" id="logoutBtn"><i class="fas fa-right-from-bracket"></i> Sign Out</button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <section class="welcome-banner">
+            <div>
+                <h1>BlackLogic Network Intelligence Administration</h1>
+                <p>Manage procurement opportunities, subcontracting applications, financial allocations (10% on RFQ/Tender value), agreements, and supplier communications.</p>
+            </div>
+            <div class="banner-actions">
+                <button type="button" class="action-btn btn-secondary" onclick="openFlyerManagerModal()">
+                    <i class="fas fa-plus-circle"></i> Add / Edit Flyers
+                </button>
+                <button type="button" class="action-btn btn-primary" onclick="openNetworkOverlay()">
+                    <i class="fas fa-arrow-up-right-from-square"></i> Launch Network Intelligence View
+                </button>
+            </div>
+        </section>
+
+        <!-- 5 FLYERS DISPLAY -->
+        <section class="flyers-section" aria-label="Network Intelligence Flyers">
+            <div class="flyers-header">
+                <h2><i class="fas fa-images"></i> Network Intelligence Flyers (5 Active)</h2>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="flyer-link-btn" onclick="openFlyerManagerModal()">
+                        <i class="fas fa-link"></i> Manage Flyer Links &amp; Media
+                    </button>
+                    <button type="button" class="flyer-link-btn" onclick="openNetworkOverlay()">
+                        <i class="fas fa-eye"></i> Open Network Intelligence Overlay
+                    </button>
+                </div>
+            </div>
+            <div class="flyers-grid" id="flyersGrid"></div>
+        </section>
+
+        <!-- TOP METRICS -->
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-info">
+                    <h3>Procurement Records</h3>
+                    <div class="count" id="metricProcCount">0</div>
+                    <p>Synced from Central Register</p>
+                </div>
+                <div class="metric-icon"><i class="fas fa-file-contract"></i></div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-info">
+                    <h3>Published Opportunities</h3>
+                    <div class="count" id="metricPublishedCount">0</div>
+                    <p>Live on Network Intelligence</p>
+                </div>
+                <div class="metric-icon"><i class="fas fa-bullhorn"></i></div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-info">
+                    <h3>Subcontract Applications</h3>
+                    <div class="count" id="metricAppCount">0</div>
+                    <p>Supplier Submissions</p>
+                </div>
+                <div class="metric-icon"><i class="fas fa-inbox"></i></div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-info">
+                    <h3>Confirmed Subcontracts</h3>
+                    <div class="count" id="metricConfirmedCount">0</div>
+                    <p>Reviewed &amp; Confirmed</p>
+                </div>
+                <div class="metric-icon"><i class="fas fa-circle-check"></i></div>
+            </div>
+        </section>
+
+        <!-- 4 MAIN RESPONSIBILITIES NAVIGATION -->
+        <nav class="primary-nav" aria-label="Adminet Modules">
+            <button type="button" class="nav-tab-btn active" id="nav-procurement" onclick="switchAdminTab('procurement')">
+                <i class="fas fa-briefcase"></i> 01. Procurement
+            </button>
+            <button type="button" class="nav-tab-btn" id="nav-applications" onclick="switchAdminTab('applications')">
+                <i class="fas fa-file-signature"></i> 02. Applications
+            </button>
+            <button type="button" class="nav-tab-btn" id="nav-documentation" onclick="switchAdminTab('documentation')">
+                <i class="fas fa-calculator"></i> 03. Documentation
+            </button>
+            <button type="button" class="nav-tab-btn" id="nav-communication" onclick="switchAdminTab('communication')">
+                <i class="fas fa-comments"></i> 04. Communication
+            </button>
+        </nav>
+
+        <!-- 01. PROCUREMENT -->
+        <section class="section-panel active" id="panel-procurement">
+            <div class="form-grid-2">
+                <div class="inbox-card">
+                    <div class="panel-card-header" style="padding:18px 20px 12px; margin-bottom:0;">
+                        <h2><i class="fas fa-list-check"></i> Central Procurement Opportunities</h2>
+                        <span style="font-size:.73rem; color:#888;">Select an opportunity to configure subcontracting &amp; publication</span>
+                    </div>
+                    <div id="procurementOpportunitiesList"></div>
+                </div>
+
+                <div class="panel-card" id="opportunityEditorCard">
+                    <div class="panel-card-header">
+                        <h2><i class="fas fa-sliders"></i> Subcontracting Publication &amp; Requirements</h2>
+                        <span class="badge badge-draft" id="oppPubStatusBadge">Not Published</span>
+                    </div>
+                    <form id="saveOppPublicationForm">
+                        <input type="hidden" id="selectedProcKey">
+                        <div class="form-grid-2" style="margin-bottom:14px;">
+                            <div class="form-field">
+                                <label>Opportunity Title</label>
+                                <input type="text" id="oppTitleDisplay" class="form-control" readonly>
+                            </div>
+                            <div class="form-field">
+                                <label>Issuer &amp; Reference</label>
+                                <input type="text" id="oppIssuerRefDisplay" class="form-control" readonly>
+                            </div>
+                            <div class="form-field">
+                                <label>Industry</label>
+                                <input type="text" id="oppIndustryDisplay" class="form-control" readonly>
+                            </div>
+                            <div class="form-field">
+                                <label>Closing Date &amp; Source</label>
+                                <input type="text" id="oppClosingSourceDisplay" class="form-control" readonly>
+                            </div>
+                            <div class="form-field">
+                                <label for="oppProposedValue">Proposed RFQ / Tender Value (R) *</label>
+                                <input type="number" step="0.01" min="0" id="oppProposedValue" class="form-control" placeholder="e.g., 100000">
+                            </div>
+                            <div class="form-field">
+                                <label for="oppPubStage">Publication Stage</label>
+                                <select id="oppPubStage" class="form-control">
+                                    <option value="Not Published">Not Published</option>
+                                    <option value="Draft">Draft</option>
+                                    <option value="Ready to Publish">Ready to Publish</option>
+                                    <option value="Published">Published</option>
+                                    <option value="Closed / Archived">Closed / Archived</option>
+                                </select>
+                            </div>
+                            <div class="form-field full">
+                                <label for="oppSubcontractScope">Subcontracting Scope &amp; Deliverables Description *</label>
+                                <textarea id="oppSubcontractScope" class="form-control" rows="3" placeholder="Define required subcontracting scope, deliverables, and compliance conditions..."></textarea>
+                            </div>
+                            <div class="form-field full">
+                                <label>Required Capabilities / Subcontracting Categories</label>
+                                <div class="capability-chips" id="capabilityCheckboxes"></div>
+                            </div>
+                            <div class="form-field full">
+                                <label>Matched Verified Suppliers (from Firebase <code>suppliers</code>)</label>
+                                <div id="matchedSuppliersBox" style="background:#151515; border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:10px 12px; font-size:.78rem; color:#b0bac5;">
+                                    Select an opportunity or capabilities to view verified suppliers.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button type="submit" class="action-btn btn-secondary">
+                                <i class="fas fa-floppy-disk"></i> Save Draft / Stage
+                            </button>
+                            <button type="button" class="action-btn btn-primary" onclick="publishOpportunityGate()">
+                                <i class="fas fa-globe"></i> Publish to Network Intelligence (Gate Check)
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02. APPLICATIONS -->
+        <section class="section-panel" id="panel-applications">
+            <div class="panel-card">
+                <div class="panel-card-header">
+                    <h2><i class="fas fa-plus"></i> Log / Test Subcontracting Application</h2>
+                    <span style="font-size:.73rem; color:#888;">Reads from Firebase <code>subcontractApplications</code> and supports manual admin entry</span>
+                </div>
+                <form id="addApplicationForm" class="form-grid">
+                    <div class="form-field">
+                        <label for="appProcSelect">Linked Procurement Opportunity *</label>
+                        <select id="appProcSelect" class="form-control" required></select>
+                    </div>
+                    <div class="form-field">
+                        <label for="appSupplierSelect">Verified Supplier Record</label>
+                        <select id="appSupplierSelect" class="form-control" onchange="prefillSupplierDetails()"></select>
+                    </div>
+                    <div class="form-field">
+                        <label for="appSupplierName">Supplier Name *</label>
+                        <input type="text" id="appSupplierName" class="form-control" required placeholder="Enterprise name">
+                    </div>
+                    <div class="form-field">
+                        <label for="appSupplierNumber">Supplier Cert / Number *</label>
+                        <input type="text" id="appSupplierNumber" class="form-control" required placeholder="e.g., BSA2026111042">
+                    </div>
+                    <div class="form-field">
+                        <label for="appRegNumber">Registration / CIPC Number *</label>
+                        <input type="text" id="appRegNumber" class="form-control" required placeholder="e.g., 2024/123456/07">
+                    </div>
+                    <div class="form-field">
+                        <label for="appCategory">Contribution Category *</label>
+                        <select id="appCategory" class="form-control"></select>
+                    </div>
+                    <div class="form-field">
+                        <label for="appSupplierPrice">Supplier Price (R) *</label>
+                        <input type="number" step="0.01" min="0" id="appSupplierPrice" class="form-control" required placeholder="e.g., 45000">
+                    </div>
+                    <div class="form-field" style="grid-column: span 2;">
+                        <label for="appSupportingInfo">Supporting Information &amp; Quotation Notes *</label>
+                        <input type="text" id="appSupportingInfo" class="form-control" required placeholder="Scope breakdown, turnaround time, compliance docs...">
+                    </div>
+                    <div class="form-field full">
+                        <div>
+                            <button type="submit" class="action-btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> Submit Application to Cloud
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="inbox-card">
+                <div class="panel-card-header" style="padding:18px 20px 12px; margin-bottom:0;">
+                    <h2><i class="fas fa-inbox"></i> Subcontracting Applications Register</h2>
+                    <span style="font-size:.73rem; color:#888;">Click any application to administer status or open in Documentation</span>
+                </div>
+                <div id="applicationsList"></div>
+            </div>
+        </section>
+
+        <!-- 03. DOCUMENTATION & FINANCIALS -->
+        <section class="section-panel" id="panel-documentation">
+            <div class="panel-card">
+                <div class="panel-card-header">
+                    <h2><i class="fas fa-calculator"></i> Project Financial Calculation &amp; Subcontract Agreement</h2>
+                    <span style="font-size:.73rem; color:#00c8d7;">10% Allocation (5% Admin + 5% Project Coordination) calculated on Proposed RFQ/Tender Value</span>
+                </div>
+
+                <div class="form-grid" style="margin-bottom:18px;">
+                    <div class="form-field">
+                        <label for="docAppSelect">Select Subcontracting Application</label>
+                        <select id="docAppSelect" class="form-control" onchange="loadApplicationIntoDoc(this.value)"></select>
+                    </div>
+                    <div class="form-field">
+                        <label for="docPaymentTerms">Expected Payment Terms</label>
+                        <input type="text" id="docPaymentTerms" class="form-control" value="30 Days from milestone sign-off & verified invoice">
+                    </div>
+                    <div class="form-field">
+                        <label for="docDeliveryDeadline">Delivery &amp; Implementation Deadline</label>
+                        <input type="date" id="docDeliveryDeadline" class="form-control">
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div>
+                        <div class="form-grid-2">
+                            <div class="form-field">
+                                <label for="finProposedValue">Proposed RFQ / Tender Value (R)</label>
+                                <input type="number" step="0.01" min="0" id="finProposedValue" class="form-control" value="100000" oninput="recalculateFinancials()">
+                            </div>
+                            <div class="form-field">
+                                <label for="finSupplierPrice">Supplier Price (R)</label>
+                                <input type="number" step="0.01" min="0" id="finSupplierPrice" class="form-control" value="0" oninput="recalculateFinancials()">
+                            </div>
+                            <div class="form-field">
+                                <label for="finBlackLogicContrib">BlackLogic Contribution (R) — Manual</label>
+                                <input type="number" step="0.01" min="0" id="finBlackLogicContrib" class="form-control" value="0" oninput="recalculateFinancials()">
+                            </div>
+                            <div class="form-field">
+                                <label for="finAdditionalCosts">Additional Project Costs (R)</label>
+                                <input type="number" step="0.01" min="0" id="finAdditionalCosts" class="form-control" value="0" oninput="recalculateFinancials()">
+                            </div>
+                            <div class="form-field full">
+                                <label for="docDeliverables">Agreed Scope, Deliverables &amp; Quantities</label>
+                                <textarea id="docDeliverables" class="form-control" rows="3" placeholder="Specify agreed subcontracting scope, deliverables, quantities, and compliance requirements..."></textarea>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+                            <button type="button" class="action-btn btn-secondary" onclick="saveDocumentationRecord()">
+                                <i class="fas fa-floppy-disk"></i> Save Project Documentation
+                            </button>
+                            <button type="button" class="action-btn btn-primary" onclick="generatePrintableContract()">
+                                <i class="fas fa-file-contract"></i> Generate Printable Subcontracting Contract
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; gap:14px;">
+                        <div class="fin-summary-box">
+                            <div style="font-size:.72rem; text-transform:uppercase; letter-spacing:1px; color:#00c8d7; font-weight:700; margin-bottom:8px;">
+                                Project Financial Summary (ZAR)
+                            </div>
+                            <div class="fin-row"><span>Proposed RFQ/Tender Value</span><strong id="sumProposedValue">R 0.00</strong></div>
+                            <div class="fin-row"><span>Administration Fee (5% of RFQ/Tender)</span><strong id="sumAdminFee">R 0.00</strong></div>
+                            <div class="fin-row"><span>Project Coordination Fee (5% of RFQ/Tender)</span><strong id="sumCoordFee">R 0.00</strong></div>
+                            <div class="fin-row"><span>Total 10% Allocation</span><strong id="sumTenPercent">R 0.00</strong></div>
+                            <div class="fin-row"><span>Supplier Price</span><strong id="sumSupplierPrice">R 0.00</strong></div>
+                            <div class="fin-row"><span>BlackLogic Contribution (Manual)</span><strong id="sumBlackLogicContrib">R 0.00</strong></div>
+                            <div class="fin-row"><span>Additional Project Costs</span><strong id="sumAdditionalCosts">R 0.00</strong></div>
+                            <div class="fin-row highlight"><span>Total Project Allocation</span><span id="sumTotalAllocation">R 0.00</span></div>
+                            <div class="fin-row"><span>Balance vs Proposed RFQ/Tender Value</span><strong id="sumVariance">R 0.00</strong></div>
+                        </div>
+
+                        <div class="checklist-box" id="readinessChecklistBox"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. COMMUNICATION -->
+        <section class="section-panel" id="panel-communication">
+            <div class="form-grid-2">
+                <div class="panel-card">
+                    <div class="panel-card-header">
+                        <h2><i class="fas fa-paper-plane"></i> Supplier Communication Composer</h2>
+                        <span style="font-size:.73rem; color:#888;">3 Actions · WhatsApp &amp; Email</span>
+                    </div>
+                    <div class="form-grid-2" style="margin-bottom:14px;">
+                        <div class="form-field">
+                            <label for="commAppSelect">Target Application / Supplier</label>
+                            <select id="commAppSelect" class="form-control" onchange="refreshCommMessage()"></select>
+                        </div>
+                        <div class="form-field">
+                            <label for="commActionType">Communication Action</label>
+                            <select id="commActionType" class="form-control" onchange="refreshCommMessage()">
+                                <option value="Subcontracting Confirmation">1. Subcontracting Confirmation</option>
+                                <option value="Request a Quotation">2. Request a Quotation</option>
+                                <option value="Announce Awarding">3. Announce Awarding</option>
+                            </select>
+                        </div>
+                        <div class="form-field full">
+                            <label for="commMessageBox">Prepared Message (Review &amp; Edit Before Sending)</label>
+                            <textarea id="commMessageBox" class="form-control" rows="8"></textarea>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button type="button" class="action-btn btn-whatsapp" onclick="sendCommunication('WhatsApp')">
+                            <i class="fab fa-whatsapp"></i> Send via WhatsApp
+                        </button>
+                        <button type="button" class="action-btn btn-email" onclick="sendCommunication('Email')">
+                            <i class="fas fa-envelope"></i> Send via Email
+                        </button>
+                    </div>
+                </div>
+
+                <div class="inbox-card">
+                    <div class="panel-card-header" style="padding:18px 20px 12px; margin-bottom:0;">
+                        <h2><i class="fas fa-clock-rotate-left"></i> Communication History</h2>
+                    </div>
+                    <div id="communicationHistoryList"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 BlackLogic Technologies Pty Ltd · BlackLogic Network Intelligence Administration (adminet.html)
+    </footer>
+</div>
+
+<!-- BLACKLOGIC NETWORK INTELLIGENCE OVERLAY -->
+<div class="network-overlay" id="networkOverlay">
+    <div class="network-overlay-card">
+        <div class="panel-card-header">
+            <div>
+                <span style="font-size:.68rem; color:#00c8d7; letter-spacing:1.2px; text-transform:uppercase; font-weight:700;">LIVE PORTAL OVERLAY</span>
+                <h2 style="font-size:1.2rem; margin-top:4px;"><i class="fas fa-network-wired"></i> BlackLogic Network Intelligence</h2>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="action-btn btn-secondary" onclick="openFlyerManagerModal()">
+                    <i class="fas fa-plus"></i> Add / Edit Flyers
+                </button>
+                <button type="button" class="action-btn btn-danger" onclick="closeNetworkOverlay()">
+                    <i class="fas fa-xmark"></i> Close Overlay
+                </button>
+            </div>
+        </div>
+
+        <p style="font-size:.82rem; color:#9fb8c2; margin-bottom:18px;">
+            Active subcontracting opportunities and operational flyers published to BlackLogic Network Intelligence.
+        </p>
+
+        <div class="flyers-grid" id="overlayFlyersGrid" style="margin-bottom:22px;"></div>
+
+        <h3 style="font-size:.96rem; color:#00c8d7; margin-bottom:12px;">Published Subcontracting Opportunities</h3>
+        <div class="inbox-card" id="overlayPublishedOppsList"></div>
+    </div>
+</div>
+
+<!-- FLYER MANAGER MODAL -->
+<div class="modal-overlay" id="flyerManagerModal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 style="color:#00c8d7;"><i class="fas fa-images"></i> Add / Update Network Intelligence Flyers (5 Slots)</h3>
+            <button type="button" class="action-btn btn-secondary" onclick="closeFlyerManagerModal()">Close</button>
+        </div>
+        <div class="modal-body">
+            <form id="flyerForm" class="form-grid-2">
+                <div class="form-field">
+                    <label for="flyerSlotSelect">Flyer Slot (1–5)</label>
+                    <select id="flyerSlotSelect" class="form-control" onchange="loadFlyerSlotToForm()">
+                        <option value="0">Flyer 1 — Business Paperwork &amp; Office</option>
+                        <option value="1">Flyer 2 — Site Operations</option>
+                        <option value="2">Flyer 3 — Commercial Cleaning</option>
+                        <option value="3">Flyer 4 — Mining Operations</option>
+                        <option value="4">Flyer 5 — Construction Projects</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="flyerTagInput">Sector / Tag</label>
+                    <input type="text" id="flyerTagInput" class="form-control" required>
+                </div>
+                <div class="form-field">
+                    <label for="flyerTitleInput">Flyer Title</label>
+                    <input type="text" id="flyerTitleInput" class="form-control" required>
+                </div>
+                <div class="form-field">
+                    <label for="flyerLinkInput">Action Link URL (e.g., network.html or external URL)</label>
+                    <input type="text" id="flyerLinkInput" class="form-control" required>
+                </div>
+                <div class="form-field full">
+                    <label for="flyerImageInput">Flyer Image URL</label>
+                    <input type="url" id="flyerImageInput" class="form-control" required>
+                </div>
+                <div class="form-field full">
+                    <label for="flyerDescInput">Flyer Summary</label>
+                    <textarea id="flyerDescInput" class="form-control" rows="2" required></textarea>
+                </div>
+                <div class="form-field full">
+                    <button type="submit" class="action-btn btn-primary">
+                        <i class="fas fa-save"></i> Save Flyer to Firebase &amp; Network Intelligence
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- PRINTABLE CONTRACT MODAL -->
+<div class="modal-overlay" id="contractModal">
+    <div class="modal-card">
+        <div class="modal-header no-print">
+            <h3 style="color:#00c8d7;"><i class="fas fa-file-contract"></i> Subcontracting Agreement Preview</h3>
+            <div style="display:flex; gap:8px;">
+                <button type="button" class="action-btn btn-primary" onclick="window.print()">
+                    <i class="fas fa-print"></i> Print Agreement
+                </button>
+                <button type="button" class="action-btn btn-secondary" onclick="closeContractModal()">Close</button>
+            </div>
+        </div>
+        <div class="modal-body" id="contractPrintArea"></div>
+    </div>
+</div>
+
+<div class="toast-notice" id="toastNotice">
+    <i class="fas fa-circle-check" style="color:#00c8d7;"></i>
+    <span id="toastText">Done</span>
+</div>
+
+<script>
+(function initNeuronCanvas() {
+    const canvas = document.getElementById("neuronCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    const count = Math.min(40, Math.floor((width * height) / 36000));
+    const nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: 1.5 + Math.random() * 1.8
+    }));
+    window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+    });
+    function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            a.x += a.vx; a.y += a.vy;
+            if (a.x < 0 || a.x > width) a.vx *= -1;
+            if (a.y < 0 || a.y > height) a.vy *= -1;
+            ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(0, 200, 215, 0.7)"; ctx.fill();
+            for (let j = i + 1; j < nodes.length; j++) {
+                const b = nodes[j];
+                const dist = Math.hypot(a.x - b.x, a.y - b.y);
+                if (dist < 135) {
+                    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+                    ctx.strokeStyle = `rgba(0, 150, 255, ${(1 - dist / 135) * 0.22})`;
+                    ctx.lineWidth = 0.8; ctx.stroke();
+                }
+            }
+        }
+        requestAnimationFrame(draw);
+    }
+    draw();
+})();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getDatabase, ref, get, child, onValue, push, set, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDgPvBHxMVhOBkI4pGrekMFggqn1ifgqPE",
+  authDomain: "blacklogic-5bdbe.firebaseapp.com",
+  databaseURL: "https://blacklogic-5bdbe-default-rtdb.firebaseio.com",
+  projectId: "blacklogic-5bdbe",
+  storageBucket: "blacklogic-5bdbe.firebasestorage.app",
+  messagingSenderId: "10978908004",
+  appId: "1:10978908004:web:eb223b6d510aafabb84c71",
+  measurementId: "G-JYP6MJWMDB"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const database = getDatabase(app);
+
+const CAPABILITIES = [
+    { id: "Software engineering", label: "Software engineering — Software development, digital systems and technical solutions" },
+    { id: "Cloud infrastructure", label: "Cloud infrastructure — Deployment, hosting, infrastructure and system management" },
+    { id: "Artificial intelligence", label: "Artificial intelligence — AI integration, automation, data intelligence and matching systems" },
+    { id: "Project management", label: "Project management — Planning, scheduling, budgets, milestones and delivery monitoring" },
+    { id: "Project leadership", label: "Project leadership — Taking responsibility for coordinating the overall project" },
+    { id: "Administration", label: "Administration — Documentation, communication, reporting and records" },
+    { id: "Compliance", label: "Compliance — Supplier documentation and procurement requirements" }
+];
+
+const DEFAULT_FLYERS = [
+    {
+        tag: "Paperwork & Office",
+        title: "Tender & Compliance Documentation",
+        description: "Bid structuring, compliance packs, contracts, and administrative records.",
+        image: "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQ0z3eAOC2n0Fp662SoVmpg0YorjkL6J55-4InZP2qwq-jvA1Gs1H-VRgj5vV8r7p_cxRFFJ2-gr2ueuiQ",
+        link: "#panel-documentation"
+    },
+    {
+        tag: "Site Operations",
+        title: "Field & Site Subcontracting",
+        description: "On-site execution, milestone verification, and technical coordination.",
+        image: "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcS-WCrRMc5AUyobHkbzinPrSJA6ndMRhDccC-BmZpAVwaq8yOaB29oNE95HHY2oUXEHk9RA5jmv3ZfWqvI",
+        link: "#panel-procurement"
+    },
+    {
+        tag: "Cleaning Services",
+        title: "Commercial & Facility Cleaning",
+        description: "Site hygiene, facility upkeep, and verified service supplier onboarding.",
+        image: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTOoO1psTNnCVj4LTs3xWAcf0UtZ5kGhDYtYvWQ4HpPeGQuGqRfPY7Oz2iSdUZhizu0lNmB04wI7OvKDLs",
+        link: "#panel-applications"
+    },
+    {
+        tag: "Mining Sector",
+        title: "Mining & Heavy Operations",
+        description: "Industrial support, equipment readiness, and safety-aligned subcontracting.",
+        image: "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQtOeOlUJCb0ucb2bYXKWMJd2I0ybEhzvIpCetQ_ZLIWbpiUxfrimojpIiDlmmgOcDFCbVFEUMfbt4TmYU",
+        link: "#panel-procurement"
+    },
+    {
+        tag: "Construction",
+        title: "Civil & Building Construction",
+        description: "Structured project delivery, subcontractor pricing, and milestone billing.",
+        image: "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcR0nnErzt3Mj-N7WZ2GB-n9t2WSU5Via8UbKYKrnusJ7M_j8H_xh8TZaKkhXemlRA23ihpXr7IFwmHJvbc",
+        link: "#panel-documentation"
+    }
+];
+
+const APP_STATUSES = [
+    "Received",
+    "Under Review",
+    "Quotation Requested",
+    "Quotation Received",
+    "Confirmed",
+    "Declined"
+];
+
+let rawProcurement = {};
+let rawSuppliers = {};
+let rawApplications = {};
+let rawComms = {};
+let flyersList = [...DEFAULT_FLYERS];
+
+function escapeHtml(str) {
+    return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function formatZar(val) {
+    const num = Number(val) || 0;
+    return "R " + num.toLocaleString("en-ZA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function showToast(msg, isError = false) {
+    const toast = document.getElementById("toastNotice");
+    toast.style.borderColor = isError ? "#ff6b6b" : "#00c8d7";
+    document.getElementById("toastText").textContent = msg;
+    toast.style.display = "flex";
+    clearTimeout(window._t);
+    window._t = setTimeout(() => { toast.style.display = "none"; }, 3600);
+}
+
+// AUTH
+onAuthStateChanged(auth, async (user) => {
+    if (user) {
+        try {
+            const snap = await get(child(ref(database), `administrator/users/${user.uid}`));
+            const ok = (snap.exists() && snap.val().active === true && snap.val().role === "admin") || user.email === "admin@blacklogic.com";
+            if (ok) {
+                document.getElementById("authSection").style.display = "none";
+                document.getElementById("dashboardContent").style.display = "block";
+                initCapabilityUI();
+                renderFlyers();
+                startAdminetListeners();
+                return;
+            }
+        } catch (e) {
+            if (user.email === "admin@blacklogic.com") {
+                document.getElementById("authSection").style.display = "none";
+                document.getElementById("dashboardContent").style.display = "block";
+                initCapabilityUI();
+                renderFlyers();
+                startAdminetListeners();
+                return;
+            }
+        }
+        document.getElementById("authError").textContent = "Access denied. Administrator account required.";
+        document.getElementById("authError").style.display = "block";
+        await signOut(auth);
+    } else {
+        document.getElementById("authSection").style.display = "flex";
+        document.getElementById("dashboardContent").style.display = "none";
+    }
+});
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("loginBtn");
+    btn.disabled = true;
+    btn.textContent = "Authenticating...";
+    document.getElementById("authError").style.display = "none";
+    try {
+        await signInWithEmailAndPassword(auth, document.getElementById("adminEmail").value.trim(), document.getElementById("adminPassword").value.trim());
+    } catch (err) {
+        document.getElementById("authError").textContent = err.message || "Authentication failed.";
+        document.getElementById("authError").style.display = "block";
+    } finally {
+        btn.disabled = false;
+        btn.textContent = "Authenticate Adminet";
+    }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+function initCapabilityUI() {
+    const box = document.getElementById("capabilityCheckboxes");
+    const appCat = document.getElementById("appCategory");
+    box.innerHTML = CAPABILITIES.map(c => `
+        <label class="cap-option">
+            <input type="checkbox" name="oppCap" value="${escapeHtml(c.id)}" onchange="updateMatchedSuppliers()">
+            <span>${escapeHtml(c.label)}</span>
+        </label>
+    `).join("");
+    appCat.innerHTML = CAPABILITIES.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.id)}</option>`).join("");
+}
+
+function startAdminetListeners() {
+    onValue(ref(database, "procurement"), (snap) => {
+        rawProcurement = snap.val() || {};
+        renderProcurementList();
+        populateAppProcurementSelect();
+        updateMetrics();
+        renderOverlayPublishedOpps();
+    });
+
+    onValue(ref(database, "suppliers"), (snap) => {
+        rawSuppliers = snap.val() || {};
+        updateMatchedSuppliers();
+        populateSupplierSelect();
+    });
+
+    onValue(ref(database, "subcontractApplications"), (snap) => {
+        rawApplications = snap.val() || {};
+        renderApplicationsList();
+        populateDocAndCommSelects();
+        updateMetrics();
+    });
+
+    onValue(ref(database, "networkIntelligence/flyers"), (snap) => {
+        const val = snap.val();
+        if (Array.isArray(val) && val.length >= 5) {
+            flyersList = val.slice(0, 5);
+        } else if (val && typeof val === "object") {
+            const arr = Object.values(val).slice(0, 5);
+            if (arr.length === 5) flyersList = arr;
+        }
+        renderFlyers();
+    });
+
+    onValue(ref(database, "networkIntelligence/communications"), (snap) => {
+        rawComms = snap.val() || {};
+        renderCommHistory();
+    });
+}
+
+function updateMetrics() {
+    const procKeys = Object.keys(rawProcurement);
+    const pubCount = procKeys.filter(k => rawProcurement[k].adminet?.publicationStage === "Published").length;
+    const appVals = Object.values(rawApplications);
+    const confCount = appVals.filter(a => a.status === "Confirmed").length;
+
+    document.getElementById("metricProcCount").textContent = procKeys.length;
+    document.getElementById("metricPublishedCount").textContent = pubCount;
+    document.getElementById("metricAppCount").textContent = appVals.length;
+    document.getElementById("metricConfirmedCount").textContent = confCount;
+}
+
+window.switchAdminTab = function(tab) {
+    ["procurement", "applications", "documentation", "communication"].forEach(t => {
+        document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
+        document.getElementById(`panel-${t}`).classList.toggle("active", t === tab);
+    });
+    if (tab === "documentation") recalculateFinancials();
+};
+
+// FLYERS & OVERLAY
+function renderFlyers() {
+    const html = flyersList.map((f, idx) => `
+        <article class="flyer-card">
+            <img class="flyer-thumb" src="${escapeHtml(f.image)}" alt="${escapeHtml(f.title)}" loading="lazy">
+            <div class="flyer-body">
+                <span class="flyer-tag">0${idx + 1} · ${escapeHtml(f.tag)}</span>
+                <div class="flyer-title">${escapeHtml(f.title)}</div>
+                <div class="flyer-desc">${escapeHtml(f.description)}</div>
+                <div class="flyer-links">
+                    <a class="flyer-link-btn" href="${escapeHtml(f.link || "#panel-procurement")}"><i class="fas fa-arrow-right"></i> Open</a>
+                    <button type="button" class="flyer-link-btn" onclick="openNetworkOverlay()"><i class="fas fa-expand"></i> Overlay</button>
+                </div>
+            </div>
+        </article>
+    `).join("");
+    document.getElementById("flyersGrid").innerHTML = html;
+    document.getElementById("overlayFlyersGrid").innerHTML = html;
+}
+
+window.openNetworkOverlay = function() {
+    renderOverlayPublishedOpps();
+    document.getElementById("networkOverlay").style.display = "block";
+};
+
+window.closeNetworkOverlay = function() {
+    document.getElementById("networkOverlay").style.display = "none";
+};
+
+window.openFlyerManagerModal = function() {
+    loadFlyerSlotToForm();
+    document.getElementById("flyerManagerModal").style.display = "flex";
+};
+
+window.closeFlyerManagerModal = function() {
+    document.getElementById("flyerManagerModal").style.display = "none";
+};
+
+window.loadFlyerSlotToForm = function() {
+    const idx = Number(document.getElementById("flyerSlotSelect").value || 0);
+    const f = flyersList[idx] || DEFAULT_FLYERS[idx];
+    document.getElementById("flyerTagInput").value = f.tag || "";
+    document.getElementById("flyerTitleInput").value = f.title || "";
+    document.getElementById("flyerLinkInput").value = f.link || "";
+    document.getElementById("flyerImageInput").value = f.image || "";
+    document.getElementById("flyerDescInput").value = f.description || "";
+};
+
+document.getElementById("flyerForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const idx = Number(document.getElementById("flyerSlotSelect").value || 0);
+    flyersList[idx] = {
+        tag: document.getElementById("flyerTagInput").value.trim(),
+        title: document.getElementById("flyerTitleInput").value.trim(),
+        link: document.getElementById("flyerLinkInput").value.trim(),
+        image: document.getElementById("flyerImageInput").value.trim(),
+        description: document.getElementById("flyerDescInput").value.trim()
+    };
+    try {
+        await set(ref(database, "networkIntelligence/flyers"), flyersList);
+        renderFlyers();
+        showToast(`Flyer ${idx + 1} updated in Firebase.`);
+        closeFlyerManagerModal();
+    } catch (err) {
+        showToast("Failed to save flyer.", true);
+    }
+});
+
+function renderOverlayPublishedOpps() {
+    const container = document.getElementById("overlayPublishedOppsList");
+    const pubKeys = Object.keys(rawProcurement).filter(k => rawProcurement[k].adminet?.publicationStage === "Published");
+    if (!pubKeys.length) {
+        container.innerHTML = `<div class="empty-state"><i class="fas fa-bullhorn"></i><p>No opportunities currently published to Network Intelligence. Complete publication checks in 01. Procurement.</p></div>`;
+        return;
+    }
+    container.innerHTML = pubKeys.map(k => {
+        const p = rawProcurement[k];
+        const adm = p.adminet || {};
+        return `
+            <div class="inbox-item" style="cursor:default;">
+                <div class="item-date">Closes: ${escapeHtml(p.closingDate || "N/A")}</div>
+                <div class="item-sender">${escapeHtml(p.title || "Opportunity")}<small>${escapeHtml(p.entityName || "")}</small></div>
+                <div class="item-subject"><strong>[${escapeHtml(p.recordRef || k)}]</strong> ${escapeHtml(p.industry || "")}<small>Categories: ${escapeHtml((adm.categories || []).join(", "))}</small></div>
+                <div><span class="badge badge-published">Published</span></div>
+                <div></div>
+            </div>
+        `;
+    }).join("");
+}
+
+// 01. PROCUREMENT
+function renderProcurementList() {
+    const container = document.getElementById("procurementOpportunitiesList");
+    const keys = Object.keys(rawProcurement).reverse();
+    if (!keys.length) {
+        container.innerHTML = `<div class="empty-state"><i class="fas fa-folder-open"></i><p>No procurement records found in Central Register.</p></div>`;
+        return;
+    }
+    container.innerHTML = keys.map(k => {
+        const p = rawProcurement[k];
+        const stage = p.adminet?.publicationStage || "Not Published";
+        const badgeClass = stage === "Published" ? "badge-published" : stage === "Ready to Publish" ? "badge-ready" : stage === "Draft" ? "badge-draft" : "badge-locked";
+        return `
+            <div class="inbox-item" onclick="selectOpportunityForAdmin('${escapeHtml(k)}')">
+                <div class="item-date">Closes: ${escapeHtml(p.closingDate || "N/A")}</div>
+                <div class="item-sender">${escapeHtml(p.title || "Untitled")}<small>${escapeHtml(p.entityName || "Issuer N/A")}</small></div>
+                <div class="item-subject"><strong>[${escapeHtml(p.recordRef || k)}]</strong> ${escapeHtml(p.industry || "")}<small>${p.sourceUrl ? escapeHtml(p.sourceUrl) : "No source URL"}</small></div>
+                <div><span class="badge ${badgeClass}">${escapeHtml(stage)}</span></div>
+                <div style="text-align:right; color:#666;"><i class="fas fa-chevron-right"></i></div>
+            </div>
+        `;
+    }).join("");
+}
+
+window.selectOpportunityForAdmin = function(key) {
+    const p = rawProcurement[key];
+    if (!p) return;
+    const adm = p.adminet || {};
+    document.getElementById("selectedProcKey").value = key;
+    document.getElementById("oppTitleDisplay").value = p.title || "";
+    document.getElementById("oppIssuerRefDisplay").value = `${p.entityName || "N/A"} · [${p.recordRef || key}]`;
+    document.getElementById("oppIndustryDisplay").value = p.industry || "";
+    document.getElementById("oppClosingSourceDisplay").value = `${p.closingDate || "N/A"} · ${p.sourceUrl || "No URL"}`;
+    document.getElementById("oppProposedValue").value = adm.proposedValue ?? "";
+    const stage = adm.publicationStage || "Not Published";
+    document.getElementById("oppPubStage").value = stage;
+    const badge = document.getElementById("oppPubStatusBadge");
+    badge.textContent = stage;
+    badge.className = "badge " + (stage === "Published" ? "badge-published" : stage === "Ready to Publish" ? "badge-ready" : "badge-draft");
+    document.getElementById("oppSubcontractScope").value = adm.subcontractScope || "";
+
+    const selectedCats = new Set(adm.categories || []);
+    document.querySelectorAll('input[name="oppCap"]').forEach(cb => {
+        cb.checked = selectedCats.has(cb.value);
+    });
+    updateMatchedSuppliers();
+};
+
+window.updateMatchedSuppliers = function() {
+    const chosen = Array.from(document.querySelectorAll('input[name="oppCap"]:checked')).map(cb => cb.value.toLowerCase());
+    const verified = Object.values(rawSuppliers).filter(s => s.status === "Approved" || (s.supplierCertNumber && String(s.supplierCertNumber).trim() !== ""));
+    const box = document.getElementById("matchedSuppliersBox");
+    if (!verified.length) {
+        box.textContent = "No approved/certified suppliers found in suppliers node yet.";
+        return;
+    }
+    const matches = chosen.length
+        ? verified.filter(s => chosen.some(c => String(s.businessCategory || "").toLowerCase().includes(c) || String(s.businessDescription || "").toLowerCase().includes(c)))
+        : verified;
+    const list = matches.length ? matches : verified;
+    box.innerHTML = list.map(s => `<div>• <strong>${escapeHtml(s.enterpriseName || "Supplier")}</strong> (${escapeHtml(s.supplierCertNumber || "Cert Pending")}) — ${escapeHtml(s.businessCategory || "General")}</div>`).join("");
+};
+
+document.getElementById("saveOppPublicationForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const key = document.getElementById("selectedProcKey").value;
+    if (!key) { showToast("Select a procurement opportunity first.", true); return; }
+    const categories = Array.from(document.querySelectorAll('input[name="oppCap"]:checked')).map(cb => cb.value);
+    const payload = {
+        proposedValue: Number(document.getElementById("oppProposedValue").value || 0),
+        publicationStage: document.getElementById("oppPubStage").value,
+        subcontractScope: document.getElementById("oppSubcontractScope").value.trim(),
+        categories,
+        updatedAt: new Date().toISOString()
+    };
+    try {
+        await update(ref(database, `procurement/${key}/adminet`), payload);
+        showToast("Opportunity subcontracting details saved.");
+    } catch (err) {
+        showToast("Failed to save opportunity details.", true);
+    }
+});
+
+window.publishOpportunityGate = async function() {
+    const key = document.getElementById("selectedProcKey").value;
+    if (!key) { showToast("Select an opportunity first.", true); return; }
+    const p = rawProcurement[key];
+    const scope = document.getElementById("oppSubcontractScope").value.trim();
+    const categories = Array.from(document.querySelectorAll('input[name="oppCap"]:checked')).map(cb => cb.value);
+    const proposedValue = Number(document.getElementById("oppProposedValue").value || 0);
+
+    if (!p.title || !p.entityName || !p.closingDate || !scope || !categories.length || proposedValue <= 0) {
+        showToast("Publication locked: complete title, issuer, closing date, subcontracting scope, at least 1 category, and proposed RFQ/tender value.", true);
+        return;
+    }
+
+    try {
+        await update(ref(database, `procurement/${key}/adminet`), {
+            proposedValue,
+            subcontractScope: scope,
+            categories,
+            publicationStage: "Published",
+            publishedAt: new Date().toISOString()
+        });
+        document.getElementById("oppPubStage").value = "Published";
+        const badge = document.getElementById("oppPubStatusBadge");
+        badge.textContent = "Published";
+        badge.className = "badge badge-published";
+        showToast("Opportunity published to Network Intelligence.");
+    } catch (err) {
+        showToast("Failed to publish opportunity.", true);
+    }
+};
+
+// 02. APPLICATIONS
+function populateAppProcurementSelect() {
+    const sel = document.getElementById("appProcSelect");
+    const keys = Object.keys(rawProcurement);
+    sel.innerHTML = keys.length
+        ? keys.map(k => `<option value="${escapeHtml(k)}">[${escapeHtml(rawProcurement[k].recordRef || k)}] ${escapeHtml(rawProcurement[k].title || "Opportunity")}</option>`).join("")
+        : `<option value="">No procurement records available</option>`;
+}
+
+function populateSupplierSelect() {
+    const sel = document.getElementById("appSupplierSelect");
+    const keys = Object.keys(rawSuppliers);
+    sel.innerHTML = `<option value="">-- Manual / Custom Entry --</option>` + keys.map(k => {
+        const s = rawSuppliers[k];
+        return `<option value="${escapeHtml(k)}">${escapeHtml(s.enterpriseName || k)} (${escapeHtml(s.supplierCertNumber || "No Cert")})</option>`;
+    }).join("");
+}
+
+window.prefillSupplierDetails = function() {
+    const key = document.getElementById("appSupplierSelect").value;
+    if (!key || !rawSuppliers[key]) return;
+    const s = rawSuppliers[key];
+    document.getElementById("appSupplierName").value = s.enterpriseName || "";
+    document.getElementById("appSupplierNumber").value = s.supplierCertNumber || "";
+    document.getElementById("appRegNumber").value = s.enterpriseNumber || "";
+};
+
+document.getElementById("addApplicationForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const procKey = document.getElementById("appProcSelect").value;
+    const proc = rawProcurement[procKey] || {};
+    const appRef = "SUB-" + Date.now().toString().slice(-6);
+    const payload = {
+        appRef,
+        procKey,
+        procRef: proc.recordRef || procKey || "N/A",
+        procTitle: proc.title || "Procurement Opportunity",
+        proposedValue: Number(proc.adminet?.proposedValue || 0),
+        supplierName: document.getElementById("appSupplierName").value.trim(),
+        supplierNumber: document.getElementById("appSupplierNumber").value.trim(),
+        regNumber: document.getElementById("appRegNumber").value.trim(),
+        category: document.getElementById("appCategory").value,
+        supplierPrice: Number(document.getElementById("appSupplierPrice").value || 0),
+        supportingInfo: document.getElementById("appSupportingInfo").value.trim(),
+        status: "Received",
+        createdAt: new Date().toISOString()
+    };
+    try {
+        await set(push(ref(database, "subcontractApplications")), payload);
+        e.target.reset();
+        showToast(`Application ${appRef} logged.`);
+    } catch (err) {
+        showToast("Failed to save application.", true);
+    }
+});
+
+function renderApplicationsList() {
+    const container = document.getElementById("applicationsList");
+    const keys = Object.keys(rawApplications).reverse();
+    if (!keys.length) {
+        container.innerHTML = `<div class="empty-state"><i class="fas fa-inbox"></i><p>No subcontracting applications received yet.</p></div>`;
+        return;
+    }
+    container.innerHTML = keys.map(k => {
+        const a = rawApplications[k];
+        const opts = APP_STATUSES.map(st => `<option value="${escapeHtml(st)}" ${a.status === st ? "selected" : ""}>${escapeHtml(st)}</option>`).join("");
+        return `
+            <div class="inbox-item" style="cursor:default;">
+                <div class="item-date">${escapeHtml(a.appRef || k)}</div>
+                <div class="item-sender">${escapeHtml(a.supplierName || "Supplier")}<small>Cert: ${escapeHtml(a.supplierNumber || "N/A")} · Reg: ${escapeHtml(a.regNumber || "N/A")}</small></div>
+                <div class="item-subject"><strong>[${escapeHtml(a.procRef || "")}]</strong> ${escapeHtml(a.category || "")} · <strong>${formatZar(a.supplierPrice)}</strong><small>${escapeHtml(a.supportingInfo || "")}</small></div>
+                <div>
+                    <select class="form-control" style="padding:6px 8px; font-size:.74rem;" onchange="updateApplicationStatus('${escapeHtml(k)}', this.value)">${opts}</select>
+                </div>
+                <div>
+                    <button type="button" class="flyer-link-btn" onclick="openAppInDocumentation('${escapeHtml(k)}')" title="Open in Documentation">
+                        <i class="fas fa-file-contract"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+window.updateApplicationStatus = async function(key, status) {
+    try {
+        await update(ref(database, `subcontractApplications/${key}`), { status, updatedAt: new Date().toISOString() });
+        showToast(`Application status set to ${status}.`);
+    } catch (err) {
+        showToast("Failed to update status.", true);
+    }
+};
+
+window.openAppInDocumentation = function(key) {
+    document.getElementById("docAppSelect").value = key;
+    loadApplicationIntoDoc(key);
+    switchAdminTab("documentation");
+};
+
+// 03. DOCUMENTATION & FINANCIALS
+function populateDocAndCommSelects() {
+    const keys = Object.keys(rawApplications);
+    const optionsHtml = keys.length
+        ? keys.map(k => {
+            const a = rawApplications[k];
+            return `<option value="${escapeHtml(k)}">[${escapeHtml(a.appRef || k)}] ${escapeHtml(a.supplierName || "Supplier")} — ${escapeHtml(a.procRef || "")}</option>`;
+        }).join("")
+        : `<option value="">No applications available</option>`;
+
+    const docSel = document.getElementById("docAppSelect");
+    const prevDoc = docSel.value;
+    docSel.innerHTML = optionsHtml;
+    if (prevDoc && rawApplications[prevDoc]) docSel.value = prevDoc;
+    if (docSel.value) loadApplicationIntoDoc(docSel.value);
+    else recalculateFinancials();
+
+    const commSel = document.getElementById("commAppSelect");
+    const prevComm = commSel.value;
+    commSel.innerHTML = optionsHtml;
+    if (prevComm && rawApplications[prevComm]) commSel.value = prevComm;
+    refreshCommMessage();
+}
+
+window.loadApplicationIntoDoc = function(key) {
+    const a = rawApplications[key];
+    if (!a) { recalculateFinancials(); return; }
+    const p = rawProcurement[a.procKey] || {};
+    const doc = a.documentation || {};
+
+    document.getElementById("finProposedValue").value = doc.proposedValue ?? (a.proposedValue || p.adminet?.proposedValue || 100000);
+    document.getElementById("finSupplierPrice").value = doc.supplierPrice ?? (a.supplierPrice || 0);
+    document.getElementById("finBlackLogicContrib").value = doc.blackLogicContribution ?? 0;
+    document.getElementById("finAdditionalCosts").value = doc.additionalCosts ?? 0;
+    document.getElementById("docPaymentTerms").value = doc.paymentTerms || "30 Days from milestone sign-off & verified invoice";
+    document.getElementById("docDeliveryDeadline").value = doc.deliveryDeadline || "";
+    document.getElementById("docDeliverables").value = doc.deliverables || a.supportingInfo || p.adminet?.subcontractScope || "";
+    recalculateFinancials();
+};
+
+window.recalculateFinancials = function() {
+    const proposedValue = Number(document.getElementById("finProposedValue").value || 0);
+    const supplierPrice = Number(document.getElementById("finSupplierPrice").value || 0);
+    const blContrib = Number(document.getElementById("finBlackLogicContrib").value || 0);
+    const addCosts = Number(document.getElementById("finAdditionalCosts").value || 0);
+
+    // 5% Admin + 5% Coordination = 10% calculated on Proposed RFQ/Tender Value
+    const adminFee = proposedValue * 0.05;
+    const coordFee = proposedValue * 0.05;
+    const tenPercent = adminFee + coordFee;
+
+    const totalAllocation = supplierPrice + tenPercent + blContrib + addCosts;
+    const variance = proposedValue - totalAllocation;
+
+    document.getElementById("sumProposedValue").textContent = formatZar(proposedValue);
+    document.getElementById("sumAdminFee").textContent = formatZar(adminFee);
+    document.getElementById("sumCoordFee").textContent = formatZar(coordFee);
+    document.getElementById("sumTenPercent").textContent = formatZar(tenPercent);
+    document.getElementById("sumSupplierPrice").textContent = formatZar(supplierPrice);
+    document.getElementById("sumBlackLogicContrib").textContent = formatZar(blContrib);
+    document.getElementById("sumAdditionalCosts").textContent = formatZar(addCosts);
+    document.getElementById("sumTotalAllocation").textContent = formatZar(totalAllocation);
+    document.getElementById("sumVariance").textContent = formatZar(variance);
+
+    const appKey = document.getElementById("docAppSelect").value;
+    const app = rawApplications[appKey] || {};
+    const proc = rawProcurement[app.procKey] || {};
+    const checks = [
+        { ok: Boolean(appKey), label: "Subcontracting application selected" },
+        { ok: Boolean(app.supplierNumber && app.regNumber), label: "Supplier identity & registration numbers recorded" },
+        { ok: proposedValue > 0, label: "Proposed RFQ/Tender value recorded (> R 0.00)" },
+        { ok: supplierPrice > 0, label: "Supplier price / quotation recorded (> R 0.00)" },
+        { ok: Boolean(document.getElementById("docDeliverables").value.trim() && document.getElementById("docPaymentTerms").value.trim()), label: "Scope/deliverables and payment terms prepared" },
+        { ok: app.status === "Confirmed", label: "Application status set to Confirmed for final contract execution" }
+    ];
+
+    document.getElementById("readinessChecklistBox").innerHTML =
+        `<div style="font-size:.72rem; text-transform:uppercase; letter-spacing:1px; color:#00c8d7; font-weight:700; margin-bottom:6px;">Publication &amp; Finalization Readiness Lock</div>` +
+        checks.map(c => `<div class="checklist-item"><i class="fas ${c.ok ? "fa-circle-check ok" : "fa-circle-xmark no"}"></i><span>${escapeHtml(c.label)}</span></div>`).join("");
+
+    return { proposedValue, supplierPrice, adminFee, coordFee, tenPercent, blContrib, addCosts, totalAllocation, variance, proc };
+};
+
+window.saveDocumentationRecord = async function() {
+    const appKey = document.getElementById("docAppSelect").value;
+    if (!appKey) { showToast("Select a subcontracting application first.", true); return; }
+    const fin = recalculateFinancials();
+    const docPayload = {
+        proposedValue: fin.proposedValue,
+        supplierPrice: fin.supplierPrice,
+        adminFee5Pct: fin.adminFee,
+        coordinationFee5Pct: fin.coordFee,
+        totalTenPercentAllocation: fin.tenPercent,
+        blackLogicContribution: fin.blContrib,
+        additionalCosts: fin.addCosts,
+        totalProjectAllocation: fin.totalAllocation,
+        varianceFromProposed: fin.variance,
+        paymentTerms: document.getElementById("docPaymentTerms").value.trim(),
+        deliveryDeadline: document.getElementById("docDeliveryDeadline").value,
+        deliverables: document.getElementById("docDeliverables").value.trim(),
+        savedAt: new Date().toISOString()
+    };
+    try {
+        await update(ref(database, `subcontractApplications/${appKey}/documentation`), docPayload);
+        showToast("Project documentation and financial figures saved.");
+    } catch (err) {
+        showToast("Failed to save documentation.", true);
+    }
+};
+
+window.generatePrintableContract = function() {
+    const appKey = document.getElementById("docAppSelect").value;
+    if (!appKey || !rawApplications[appKey]) {
+        showToast("Select a valid subcontracting application first.", true);
+        return;
+    }
+    const app = rawApplications[appKey];
+    const fin = recalculateFinancials();
+    const proc = fin.proc || {};
+    const paymentTerms = document.getElementById("docPaymentTerms").value.trim() || "As agreed";
+    const deadline = document.getElementById("docDeliveryDeadline").value || "To be confirmed";
+    const deliverables = document.getElementById("docDeliverables").value.trim() || "As per subcontracting scope";
+
+    document.getElementById("contractPrintArea").innerHTML = `
+        <div class="contract-sheet">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:2px solid #0b192c; padding-bottom:12px; margin-bottom:16px;">
+                <div>
+                    <h3>SUBCONTRACTING AGREEMENT (DRAFT / FOR SIGNATURE)</h3>
+                    <div><strong>BlackLogic Technologies (Pty) Ltd</strong> · Network Intelligence Administration</div>
+                </div>
+                <div style="text-align:right; font-size:.78rem;">
+                    <div><strong>App Ref:</strong> ${escapeHtml(app.appRef || appKey)}</div>
+                    <div><strong>RFQ/Tender Ref:</strong> ${escapeHtml(app.procRef || "N/A")}</div>
+                    <div><strong>Status:</strong> Unsigned Until Executed</div>
+                </div>
+            </div>
+
+            <p><strong>1. Parties:</strong> Prime Contractor — <strong>BlackLogic Technologies (Pty) Ltd</strong>; Subcontractor — <strong>${escapeHtml(app.supplierName || "")}</strong> (Supplier No: ${escapeHtml(app.supplierNumber || "N/A")}, Reg No: ${escapeHtml(app.regNumber || "N/A")}).</p>
+            <p><strong>2. Main RFQ / Tender &amp; Scope:</strong> ${escapeHtml(proc.title || app.procTitle || "Main Procurement Opportunity")} (${escapeHtml(proc.entityName || "Issuing Entity")}). Contribution Category: <strong>${escapeHtml(app.category || "")}</strong>.</p>
+            <p><strong>3. Agreed Scope, Deliverables &amp; Quantities:</strong> ${escapeHtml(deliverables)}</p>
+            <p><strong>4. Roles &amp; Obligations:</strong> The Subcontractor is contracted solely for the agreed subcontracting scope above. BlackLogic Technologies remains responsible for its prime-contractor obligations toward the client/issuer.</p>
+            <p><strong>5. Commercial &amp; Financial Summary:</strong> Proposed RFQ/Tender Value: <strong>${formatZar(fin.proposedValue)}</strong> · Agreed Supplier Price: <strong>${formatZar(fin.supplierPrice)}</strong> · 10% Allocation (5% Admin ${formatZar(fin.adminFee)} + 5% Coordination ${formatZar(fin.coordFee)}): <strong>${formatZar(fin.tenPercent)}</strong> · BlackLogic Contribution: <strong>${formatZar(fin.blContrib)}</strong> · Additional Costs: <strong>${formatZar(fin.addCosts)}</strong> · Total Project Allocation: <strong>${formatZar(fin.totalAllocation)}</strong>.</p>
+            <p><strong>6. Delivery Deadline &amp; Payment Terms:</strong> Target Completion/Delivery: <strong>${escapeHtml(deadline)}</strong>. Payment Terms: <strong>${escapeHtml(paymentTerms)}</strong>.</p>
+            <p><strong>7. Compliance, Quality &amp; Termination:</strong> Subcontractor must maintain valid compliance documentation, meet quality standards, and deliver supporting proof prior to payment. Non-performance or breach allows remedial notice, suspension, or termination in accordance with contract terms.</p>
+            <p style="font-size:.76rem; color:#444; margin-top:8px;"><em>Note: Printing this document does not constitute execution. The agreement takes effect only upon authorized signatures and approvals below.</em></p>
+
+            <div class="contract-sig-grid">
+                <div>
+                    <div class="sig-line"></div>
+                    <div><strong>For BlackLogic Technologies (Pty) Ltd</strong></div>
+                    <div>Name &amp; Title: __________________________</div>
+                    <div>Date: _________________________________</div>
+                </div>
+                <div>
+                    <div class="sig-line"></div>
+                    <div><strong>For Subcontractor (${escapeHtml(app.supplierName || "")})</strong></div>
+                    <div>Name &amp; Title: __________________________</div>
+                    <div>Date: _________________________________</div>
+                </div>
+            </div>
+        </div>
+    `;
+    document.getElementById("contractModal").style.display = "flex";
+};
+
+window.closeContractModal = function() {
+    document.getElementById("contractModal").style.display = "none";
+};
+
+// 04. COMMUNICATION
+window.refreshCommMessage = function() {
+    const appKey = document.getElementById("commAppSelect").value;
+    const action = document.getElementById("commActionType").value;
+    const app = rawApplications[appKey];
+    const box = document.getElementById("commMessageBox");
+    if (!app) { box.value = ""; return; }
+
+    if (action === "Subcontracting Confirmation") {
+        box.value = `Dear ${app.supplierName},\n\nWe confirm your subcontracting participation under Application [${app.appRef}] for [${app.procRef}] (${app.procTitle || ""}) in the category "${app.category}".\nAgreed Supplier Price: ${formatZar(app.supplierPrice)}.\nNext steps: Contract finalization and onboarding.\n\nKind regards,\nBlackLogic Technologies (Pty) Ltd`;
+    } else if (action === "Request a Quotation") {
+        box.value = `Dear ${app.supplierName},\n\nPlease submit a formal quotation for [${app.procRef}] (${app.procTitle || ""}) under category "${app.category}".\nInclude itemized pricing, quantities, specifications, and delivery lead time.\n\nKind regards,\nBlackLogic Procurement · BlackLogic Technologies (Pty) Ltd`;
+    } else {
+        box.value = `Dear ${app.supplierName},\n\nWe are pleased to notify you regarding [${app.procRef}] (${app.procTitle || ""}) under Application [${app.appRef}]. Execution and next steps are subject to the signed subcontracting agreement.\n\nKind regards,\nBlackLogic Technologies (Pty) Ltd`;
+    }
+};
+
+window.sendCommunication = async function(channel) {
+    const appKey = document.getElementById("commAppSelect").value;
+    const action = document.getElementById("commActionType").value;
+    const msg = document.getElementById("commMessageBox").value.trim();
+    if (!appKey || !rawApplications[appKey] || !msg) {
+        showToast("Select an application and enter a message.", true);
+        return;
+    }
+    const app = rawApplications[appKey];
+    const supRecord = Object.values(rawSuppliers).find(s => s.enterpriseName === app.supplierName || s.supplierCertNumber === app.supplierNumber) || {};
+
+    try {
+        await set(push(ref(database, "networkIntelligence/communications")), {
+            messageType: action,
+            channel,
+            appRef: app.appRef || appKey,
+            recipient: app.supplierName,
+            recipientContact: supRecord.businessEmail || supRecord.representativePhone || "N/A",
+            outcome: `Dispatched via ${channel}`,
+            date: new Date().toISOString(),
+            preview: msg.slice(0, 140)
+        });
+    } catch (err) {
+        console.error(err);
+    }
+
+    if (channel === "WhatsApp") {
+        let phone = String(supRecord.representativePhone || "").replace(/[^0-9]/g, "");
+        if (phone.startsWith("0")) phone = "27" + phone.slice(1);
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    } else {
+        const email = supRecord.businessEmail || "";
+        window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(action + " — " + (app.procRef || ""))}&body=${encodeURIComponent(msg)}`;
+    }
+};
+
+function renderCommHistory() {
+    const container = document.getElementById("communicationHistoryList");
+    const keys = Object.keys(rawComms).reverse();
+    if (!keys.length) {
+        container.innerHTML = `<div class="empty-state"><i class="fas fa-comments"></i><p>No communications logged yet.</p></div>`;
+        return;
+    }
+    container.innerHTML = keys.map(k => {
+        const c = rawComms[k];
+        return `
+            <div class="inbox-item" style="cursor:default;">
+                <div class="item-date">${escapeHtml((c.date || "").slice(0, 10))}</div>
+                <div class="item-sender">${escapeHtml(c.recipient || "Supplier")}<small>${escapeHtml(c.channel || "")} · [${escapeHtml(c.appRef || "")}]</small></div>
+                <div class="item-subject"><strong>${escapeHtml(c.messageType || "")}</strong><small>${escapeHtml(c.preview || "")}</small></div>
+                <div><span class="badge badge-info">${escapeHtml(c.outcome || "Logged")}</span></div>
+                <div></div>
+            </div>
+        `;
+    }).join("");
+}
+</script>
+</body>
+</html>
