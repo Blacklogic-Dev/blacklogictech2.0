@@ -78,19 +78,6 @@
       gap: 12px;
     }
 
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--teal), #00796b);
-      color: #04100e;
-      font-weight: 800;
-      font-size: 14px;
-      display: grid;
-      place-items: center;
-      letter-spacing: -0.5px;
-    }
-
     .brand {
       font-size: 19px;
       font-weight: 800;
@@ -135,77 +122,131 @@
       color: var(--white);
     }
 
-    .nav-actions {
+    /* ================= TOP FULL-WIDTH BANNERS (100% WIDTH x 250px HEIGHT) ================= */
+    .top-banners-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      background: #040709;
+      border-bottom: 1px solid var(--teal-border);
+    }
+
+    .top-banner-item {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      overflow: hidden;
       display: flex;
       align-items: center;
-      gap: 12px;
     }
 
-    .btn-outline-nav {
-      padding: 9px 15px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
+    .top-banner-item img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      filter: saturate(0.85) contrast(1.05);
+    }
+
+    .top-banner-scrim {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 24px 7%;
+      background: linear-gradient(90deg, rgba(6, 9, 11, 0.94) 0%, rgba(6, 9, 11, 0.72) 55%, rgba(6, 9, 11, 0.42) 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .top-banner-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .top-banner-content h2 {
+      font-size: clamp(20px, 2.6vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .top-banner-content p {
+      font-size: 13.5px;
       color: var(--text-secondary);
-      font-size: 12.5px;
-      font-weight: 600;
-      transition: 0.2s;
+      max-width: 640px;
     }
 
-    .btn-outline-nav:hover {
-      border-color: var(--teal);
-      color: var(--white);
+    .top-banner-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .btn-primary-nav {
-      padding: 9px 17px;
-      border-radius: 9px;
+    .banner-cta-btn {
+      padding: 11px 18px;
+      border-radius: 10px;
       background: var(--teal);
       color: #051210;
       font-size: 12.5px;
       font-weight: 800;
-      transition: 0.25s;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
+      transition: 0.2s ease;
     }
 
-    .btn-primary-nav:hover {
+    .banner-cta-btn:hover {
       background: var(--teal-dark);
       color: var(--white);
       transform: translateY(-1px);
     }
 
-    /* ================= HERO SECTION ================= */
-    .hero {
-      max-width: 1040px;
-      margin: 56px auto 36px;
-      padding: 0 22px;
-      text-align: center;
-    }
-
-    .status-pill {
+    .banner-ghost-btn {
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: rgba(17, 24, 28, 0.88);
+      color: var(--white);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: var(--teal);
-      border: 1px solid var(--teal-border);
-      background: var(--teal-soft);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      margin-bottom: 20px;
-      text-transform: uppercase;
+      transition: 0.2s ease;
+      cursor: pointer;
     }
 
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--teal);
-      box-shadow: 0 0 8px var(--teal);
+    .banner-ghost-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      max-width: 1040px;
+      margin: 48px auto 36px;
+      padding: 0 22px;
+      text-align: center;
     }
 
     .hero h1 {
@@ -1017,15 +1058,130 @@
         align-items: flex-start;
         gap: 8px;
       }
+
+      .top-banner-item {
+        height: 250px;
+      }
+    }
+
+    /* BlackLogic Network Intelligence Card */
+    .network-intelligence-card {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      align-items: center;
+      gap: 24px;
+      padding: 24px;
+      margin: 35px 0;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .network-intelligence-image {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .network-intelligence-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .network-intelligence-content {
+      color: #ffffff;
+    }
+
+    .network-intelligence-label {
+      color: #60a5fa;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .network-intelligence-content h3 {
+      margin: 10px 0;
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    .network-intelligence-content p {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .network-intelligence-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .network-intelligence-button:hover {
+      background: #1d4ed8;
+    }
+
+    @media (max-width: 700px) {
+      .network-intelligence-card {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 18px;
+      }
+
+      .network-intelligence-image {
+        height: 180px;
+      }
+
+      .network-intelligence-content h3 {
+        font-size: 22px;
+      }
+    }
+
+    .network-admin-lock {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.25);
+      background: rgba(15, 23, 42, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      text-decoration: none;
+      opacity: 0.15;
+      transition: opacity 0.2s ease, color 0.2s ease;
+      z-index: 9999;
+    }
+
+    .network-admin-lock:hover,
+    .network-admin-lock:focus-visible {
+      opacity: 1;
+      color: #60a5fa;
+      outline: none;
     }
   </style>
 </head>
 <body>
 
-  <!-- CLEAN TOP NAVBAR (NO SIDE DRAWER) -->
+  <!-- CLEAN TOP NAVBAR -->
   <nav class="navbar">
     <div class="brand-group">
-      
       <a href="index.html" class="brand">
         BLACKLOGIC<span>.</span>
       </a>
@@ -1037,15 +1193,51 @@
       <a class="nav-link" id="navLinkVerify">Verify Supplier</a>
       <a href="#ecosystem" class="nav-link">Network Layers</a>
     </div>
-
-  
-    </div>
   </nav>
+
+  <!-- TOP FULL-WIDTH BANNERS (100% WIDTH x 250px HEIGHT) -->
+  <section class="top-banners-stack" aria-label="Featured Network Banners">
+    <div class="top-banner-item">
+      <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRUehZfDy5UNbdaF2b2JISiITJf3sao8bOlKf7TCrJAU2LH3hrk4UmbY4TBdQR-UfbaBOQxJ30DLT2-q0U" alt="Construction engineers reviewing project plans on site">
+      <div class="top-banner-scrim">
+        <div class="top-banner-content">
+          <span class="top-banner-kicker"><i class="fas fa-diagram-project"></i> Subcontracting</span>
+          <h2>Published Subcontracting Opportunities</h2>
+          <p>Explore active subcontracting requirements coordinated by BlackLogic Technologies and apply as a verified network supplier.</p>
+        </div>
+        <div class="top-banner-links">
+          <a href="network.html#network-intelligence" class="banner-cta-btn">
+            <i class="fas fa-arrow-up-right-from-square"></i> Open Network Intelligence
+          </a>
+          <a href="#directorySection" class="banner-ghost-btn">
+            <i class="fas fa-compass"></i> Browse Verified Suppliers
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="top-banner-item">
+      <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRY5H_LfCeGYsmXpe3_ybep9LwNJT6fq0jaTVcHAjt5-MskkIXvzH6VcGAVF5Ux_GcEKYXSNdimMPyuw2w" alt="Corporate agreement, compliance documentation, and contract signing">
+      <div class="top-banner-scrim">
+        <div class="top-banner-content">
+          <span class="top-banner-kicker"><i class="fas fa-file-contract"></i> Documents &amp; Compliance</span>
+          <h2>Subcontracting Agreements, Scope &amp; Verification</h2>
+          <p>Verify supplier approval status, review documentation governance, and connect directly with approved enterprises.</p>
+        </div>
+        <div class="top-banner-links">
+          <button type="button" class="banner-cta-btn" id="bannerVerifyJumpBtn">
+            <i class="fas fa-shield-check"></i> Verify Supplier Status
+          </button>
+          <a href="#ecosystem" class="banner-ghost-btn">
+            <i class="fas fa-scale-balanced"></i> Governance &amp; Layers
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- HERO HEADER -->
   <header class="hero">
-
-
     <h1>
       BlackLogic Verified<br>
       <span>Business Listings.</span>
@@ -1082,6 +1274,8 @@
         </div>
       </div>
     </div>
+
+
 
     <!-- PORTAL VIEW SWITCHER -->
     <div class="portal-switcher" role="tablist">
@@ -1202,9 +1396,22 @@
             </div>
 
             <div class="verify-output" id="verifyResultBox"></div>
+
+            <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font-size:12px; color:var(--muted);">
+              <span>Subcontracting &amp; Documentation portal: <a href="network.html#network-intelligence" style="color:var(--teal); font-weight:600;">Network Intelligence</a></span>
+              <a href="adminet.html" style="color:var(--text-secondary); font-weight:600;"><i class="fas fa-shield-halved"></i> Network Intelligence Administration</a>
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- Network Intelligence Admin Access -->
+      <a href="adminet.html"
+         class="network-admin-lock"
+         title="Network Intelligence Administration"
+         aria-label="Open Network Intelligence Administration">
+          <i class="fas fa-lock"></i>
+      </a>
     </section>
 
     <!-- ================= ECOSYSTEM & GOVERNANCE ================= -->
@@ -1344,6 +1551,7 @@
     const tabVerify = document.getElementById("tabVerify");
     const navLinkDirectory = document.getElementById("navLinkDirectory");
     const navLinkVerify = document.getElementById("navLinkVerify");
+    const bannerVerifyJumpBtn = document.getElementById("bannerVerifyJumpBtn");
     const directorySection = document.getElementById("directorySection");
     const verifySection = document.getElementById("verifySection");
 
@@ -1365,13 +1573,17 @@
       navLinkVerify.classList.toggle("active", !isDir);
       directorySection.classList.toggle("hidden", !isDir);
       verifySection.classList.toggle("hidden", isDir);
-      if (!isDir) supplierVerifyInput.focus();
+      if (!isDir) {
+        verifySection.scrollIntoView({ behavior: "smooth", block: "start" });
+        supplierVerifyInput.focus();
+      }
     }
 
     tabDirectory.addEventListener("click", () => switchView("directory"));
     navLinkDirectory.addEventListener("click", () => switchView("directory"));
     tabVerify.addEventListener("click", () => switchView("verify"));
     navLinkVerify.addEventListener("click", () => switchView("verify"));
+    bannerVerifyJumpBtn.addEventListener("click", () => switchView("verify"));
 
     // Privacy Sanitizer: strictly omits representativePhone, representativeEmail, representativeName & CIPC ID
     function sanitizePublicRecord(firebaseKey, raw) {
