@@ -1,16 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Consult BlackLogic Technologies | Digital Infrastructure Engineering</title>
+<title>Consult BlackLogic | Technologies & Group</title>
 
-<meta name="description" content="Contact BlackLogic Technologies, a South African digital infrastructure engineering company, for business consultation, professional design, media production and digital systems engineering.">
+<meta name="description" content="Contact BlackLogic Technologies and BlackLogic Group for business consultation, design, media, digital systems engineering, PPE and stationery supply, construction and project administration.">
 
-<meta name="keywords" content="BlackLogic Technologies, Business Consultation South Africa, CIPC Registration, Business Formalisation, Professional Design, Media Production, Software Engineering, AI Engineering, Digital Infrastructure">
+<meta name="keywords" content="BlackLogic Technologies, BlackLogic Group, PPE Supply, Stationery Supply, Construction South Africa, Project Management, Business Consultation, Software Engineering, AI Engineering">
 
-<meta name="author" content="BlackLogic Technologies Pty Ltd">
+<meta name="author" content="BLACKLOGIC TECHNOLOGIES HARDWARE AND PROJECTS (PTY) LTD">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#050505">
 
@@ -24,7 +25,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
-
 *{
     margin:0;
     padding:0;
@@ -32,9 +32,7 @@
     font-family:"Poppins",sans-serif;
 }
 
-html{
-    scroll-behavior:smooth;
-}
+html{scroll-behavior:smooth;}
 
 body{
     background:#050505;
@@ -49,10 +47,11 @@ header{
     background:#080808;
     border-bottom:1px solid rgba(0,200,215,.12);
     display:flex;
-    justify-space:space-between;
+    justify-content:space-between;
     align-items:center;
     position:relative;
     z-index:10;
+    gap:15px;
 }
 
 .brand{
@@ -71,6 +70,7 @@ header{
     color:#00c8d7;
     background:rgba(0,200,215,.08);
     border:1px solid rgba(0,200,215,.2);
+    flex-shrink:0;
 }
 
 .brand-text{
@@ -94,6 +94,7 @@ header{
     text-decoration:none;
     font-size:.85rem;
     transition:.3s ease;
+    white-space:nowrap;
 }
 
 .back-btn i{
@@ -101,9 +102,7 @@ header{
     margin-right:7px;
 }
 
-.back-btn:hover{
-    color:#fff;
-}
+.back-btn:hover{color:#fff;}
 
 /* HERO */
 
@@ -148,12 +147,10 @@ header{
     font-weight:800;
 }
 
-.hero h1 span{
-    color:#00c8d7;
-}
+.hero h1 span{color:#00c8d7;}
 
 .hero p{
-    max-width:760px;
+    max-width:800px;
     margin:auto;
     color:#999;
     font-size:1rem;
@@ -163,7 +160,7 @@ header{
 /* PRINCIPLE */
 
 .principle{
-    max-width:900px;
+    max-width:950px;
     margin:auto;
     padding:65px 25px 35px;
     text-align:center;
@@ -181,13 +178,51 @@ header{
     margin-bottom:15px;
 }
 
-.principle h2 span{
-    color:#00c8d7;
-}
+.principle h2 span{color:#00c8d7;}
 
 .principle p{
     color:#777;
     font-size:.9rem;
+    line-height:1.8;
+}
+
+/* BUSINESS IDENTITY INTRO */
+
+.identity-strip{
+    max-width:1100px;
+    margin:10px auto 20px;
+    padding:0 20px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.identity-card{
+    background:#0b0b0b;
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:15px;
+    padding:20px;
+}
+
+.identity-card.tech{
+    border-top:2px solid #00c8d7;
+}
+
+.identity-card.group{
+    border-top:2px solid #aeb9c8;
+}
+
+.identity-card h3{
+    font-size:1rem;
+    margin-bottom:8px;
+}
+
+.identity-card.tech h3{color:#00c8d7;}
+.identity-card.group h3{color:#c4cedb;}
+
+.identity-card p{
+    color:#777;
+    font-size:.78rem;
     line-height:1.8;
 }
 
@@ -213,9 +248,7 @@ header{
     box-shadow:0 0 25px rgba(0,0,0,.25);
 }
 
-.form-heading{
-    margin-bottom:30px;
-}
+.form-heading{margin-bottom:30px;}
 
 .form-heading h2{
     color:#00c8d7;
@@ -235,9 +268,7 @@ header{
     gap:18px;
 }
 
-.field{
-    margin-bottom:18px;
-}
+.field{margin-bottom:18px;}
 
 label{
     display:block;
@@ -246,13 +277,9 @@ label{
     margin-bottom:8px;
 }
 
-.required{
-    color:#00c8d7;
-}
+.required{color:#00c8d7;}
 
-input,
-select,
-textarea{
+input,select,textarea{
     width:100%;
     padding:14px 15px;
     border:none;
@@ -265,15 +292,16 @@ textarea{
     transition:.3s ease;
 }
 
-input:focus,
-select:focus,
-textarea:focus{
+input:focus,select:focus,textarea:focus{
     border-color:rgba(0,200,215,.55);
     box-shadow:0 0 0 3px rgba(0,200,215,.06);
 }
 
-select{
-    cursor:pointer;
+select{cursor:pointer;}
+
+select option{
+    background:#151515;
+    color:#fff;
 }
 
 textarea{
@@ -281,16 +309,11 @@ textarea{
     resize:vertical;
 }
 
-textarea::placeholder,
-input::placeholder{
-    color:#555;
-}
+textarea::placeholder,input::placeholder{color:#555;}
 
 /* DIVISION SELECTOR */
 
-.division-field{
-    margin-bottom:25px;
-}
+.division-field{margin-bottom:25px;}
 
 .division-label{
     display:flex;
@@ -301,22 +324,19 @@ input::placeholder{
     margin-bottom:10px;
 }
 
-.division-label i{
-    color:#00c8d7;
-}
+.division-label i{color:#00c8d7;}
 
 .division-options{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
+    grid-template-columns:repeat(5,1fr);
     gap:10px;
     margin-top:10px;
 }
 
-.division-option{
-    position:relative;
-}
+.division-option{position:relative;}
 
-.division-option input{
+.division-option input,
+.session-toggle-option input{
     position:absolute;
     opacity:0;
     pointer-events:none;
@@ -371,17 +391,9 @@ input::placeholder{
         0 8px 25px rgba(0,200,215,.06);
 }
 
-.division-option input:checked + label i{
-    color:#00c8d7;
-}
-
-.division-option input:checked + label strong{
-    color:#fff;
-}
-
-.division-option input:checked + label span{
-    color:#999;
-}
+.division-option input:checked + label i{color:#00c8d7;}
+.division-option input:checked + label strong{color:#fff;}
+.division-option input:checked + label span{color:#999;}
 
 .division-help{
     color:#666;
@@ -390,7 +402,66 @@ input::placeholder{
     margin-top:9px;
 }
 
-/* SESSION SELECTION FIELD */
+/* GROUP SERVICE SELECTOR */
+
+#groupServiceField{
+    display:none;
+    margin:20px 0 25px;
+    padding:22px;
+    background:#101010;
+    border:1px solid rgba(174,185,200,.2);
+    border-radius:15px;
+    animation:fadeIn .3s ease;
+}
+
+#groupServiceField.visible{display:block;}
+
+.group-heading{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+}
+
+.group-heading i{
+    color:#c4cedb;
+    font-size:1.2rem;
+}
+
+.group-heading strong{
+    color:#c4cedb;
+    font-size:.95rem;
+}
+
+.group-description{
+    color:#777;
+    font-size:.76rem;
+    line-height:1.7;
+    margin-bottom:16px;
+}
+
+#groupService{
+    border-color:rgba(174,185,200,.2);
+}
+
+#groupService:focus{
+    border-color:#aeb9c8;
+    box-shadow:0 0 0 3px rgba(174,185,200,.08);
+}
+
+.group-note{
+    margin-top:12px;
+    font-size:.7rem;
+    line-height:1.7;
+    color:#777;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(8px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* SESSION SELECTION */
 
 .session-toggle-grid{
     display:grid;
@@ -399,15 +470,7 @@ input::placeholder{
     margin-top:8px;
 }
 
-.session-toggle-option{
-    position:relative;
-}
-
-.session-toggle-option input{
-    position:absolute;
-    opacity:0;
-    pointer-events:none;
-}
+.session-toggle-option{position:relative;}
 
 .session-toggle-option label{
     display:flex;
@@ -429,11 +492,6 @@ input::placeholder{
 .session-toggle-option label i{
     color:#666;
     font-size:.9rem;
-    transition:.3s ease;
-}
-
-.session-toggle-option label:hover{
-    border-color:rgba(0,200,215,.25);
 }
 
 .session-toggle-option input:checked + label{
@@ -442,15 +500,11 @@ input::placeholder{
     color:#fff;
 }
 
-.session-toggle-option input:checked + label i{
-    color:#00c8d7;
-}
+.session-toggle-option input:checked + label i{color:#00c8d7;}
 
 /* BUTTONS */
 
-.actions{
-    margin-top:20px;
-}
+.actions{margin-top:20px;}
 
 button{
     width:100%;
@@ -533,9 +587,7 @@ button:disabled{
     padding:30px;
 }
 
-.contact-heading{
-    margin-bottom:25px;
-}
+.contact-heading{margin-bottom:25px;}
 
 .contact-heading h2{
     color:#00c8d7;
@@ -557,9 +609,7 @@ button:disabled{
     border-bottom:1px solid rgba(255,255,255,.05);
 }
 
-.contact-item:last-child{
-    border-bottom:none;
-}
+.contact-item:last-child{border-bottom:none;}
 
 .contact-icon{
     width:44px;
@@ -596,9 +646,7 @@ button:disabled{
     overflow-wrap:anywhere;
 }
 
-.contact-info a:hover{
-    color:#00c8d7;
-}
+.contact-info a:hover{color:#00c8d7;}
 
 /* SOCIAL */
 
@@ -614,10 +662,7 @@ button:disabled{
     color:#ccc;
 }
 
-.social-links{
-    display:flex;
-    gap:10px;
-}
+.social-links{display:flex;gap:10px;}
 
 .social-link{
     width:44px;
@@ -659,15 +704,22 @@ button:disabled{
 .business-card strong{
     display:block;
     margin-top:6px;
-    font-size:.9rem;
+    font-size:.85rem;
     color:#fff;
+    line-height:1.8;
+}
+
+.business-card .legal{
+    margin-top:10px;
+    color:#666;
+    font-size:.7rem;
     line-height:1.7;
 }
 
 /* TRUST */
 
 .trust{
-    max-width:1000px;
+    max-width:1100px;
     margin:auto;
     padding:30px 20px 70px;
     text-align:center;
@@ -708,80 +760,35 @@ button:disabled{
     line-height:1.8;
 }
 
-.footer strong{
-    color:#777;
-}
+.footer strong{color:#777;}
 
 /* RESPONSIVE */
 
+@media(max-width:1100px){
+    .division-options{grid-template-columns:repeat(3,1fr);}
+}
+
 @media(max-width:1000px){
-
-    .main{
-        grid-template-columns:1fr;
-    }
-
-    .division-options{
-        grid-template-columns:repeat(2,1fr);
-    }
-
+    .main{grid-template-columns:1fr;}
 }
 
 @media(max-width:700px){
-
-    .hero{
-        padding:80px 20px 65px;
-    }
-
-    .hero h1{
-        font-size:2.25rem;
-    }
-
-    .form-row{
-        grid-template-columns:1fr;
-        gap:0;
-    }
-
+    .hero{padding:80px 20px 65px;}
+    .hero h1{font-size:2.25rem;}
+    .form-row{grid-template-columns:1fr;gap:0;}
+    .identity-strip{grid-template-columns:1fr;}
+    .division-options{grid-template-columns:repeat(2,1fr);}
 }
 
 @media(max-width:500px){
-
-    header{
-        padding:18px;
-    }
-
-    .brand-text strong{
-        font-size:.78rem;
-    }
-
-    .brand-text span{
-        font-size:.58rem;
-    }
-
-    .back-btn{
-        font-size:.75rem;
-    }
-
-    .hero h1{
-        font-size:1.8rem;
-    }
-
-    .hero p{
-        font-size:.88rem;
-    }
-
-    .form-container,
-    .contact-panel{
-        padding:24px;
-    }
-
-    .division-options{
-        grid-template-columns:1fr 1fr;
-    }
-
-    .division-option label{
-        min-height:115px;
-    }
-
+    header{padding:18px;}
+    .brand-text strong{font-size:.78rem;}
+    .brand-text span{font-size:.53rem;}
+    .back-btn{font-size:.7rem;}
+    .hero h1{font-size:1.8rem;}
+    .hero p{font-size:.88rem;}
+    .form-container,.contact-panel{padding:24px;}
+    .division-option label{min-height:115px;}
 }
 
 /* ACCESSIBILITY */
@@ -795,11 +802,11 @@ a:focus{
     outline-offset:3px;
 }
 
-.division-option input:focus + label{
+.division-option input:focus + label,
+.session-toggle-option input:focus + label{
     outline:2px solid #00c8d7;
     outline-offset:3px;
 }
-
 </style>
 </head>
 
@@ -808,34 +815,28 @@ a:focus{
 <!-- HEADER -->
 
 <header>
-
     <div class="brand">
-
         <div class="brand-icon">
             <i class="fas fa-circle-nodes"></i>
         </div>
 
         <div class="brand-text">
-            <strong>BLACKLOGIC TECHNOLOGIES</strong>
-            <span>CONSULTATION • DESIGN • MEDIA • ENGINEERING</span>
+            <strong>BLACKLOGIC</strong>
+            <span>TECHNOLOGIES • GROUP</span>
         </div>
-
     </div>
 
     <a href="landing.html" class="back-btn">
         <i class="fas fa-arrow-left"></i>
         Back to Solutions
     </a>
-
 </header>
-
 
 <!-- HERO -->
 
 <section class="hero">
-
     <div class="eyebrow">
-        BLACKLOGIC TECHNOLOGIES PTY LTD
+        BLACKLOGIC TECHNOLOGIES & BLACKLOGIC GROUP
     </div>
 
     <h1>
@@ -844,18 +845,15 @@ a:focus{
     </h1>
 
     <p>
-        Whether you need to formalise your business, strengthen your
-        professional identity, develop digital content or engineer
-        a digital system, start by telling BlackLogic what you need.
+        From digital infrastructure and software engineering to
+        PPE and stationery supply, construction and project
+        administration, tell us what your organisation needs.
     </p>
-
 </section>
-
 
 <!-- PRINCIPLE -->
 
 <section class="principle">
-
     <div class="principle-icon">
         <i class="fas fa-circle-nodes"></i>
     </div>
@@ -866,268 +864,208 @@ a:focus{
     </h2>
 
     <p>
-        BlackLogic Technologies brings together Business Consultation,
-        Professional Design, Media Production and Digital Systems
-        Engineering to help organisations move from requirements
-        to practical outcomes.
+        Through our two trading identities, BlackLogic Technologies
+        and BlackLogic Group, we support organisations with
+        technology, professional services, supply and construction-related
+        requirements.
     </p>
-
 </section>
 
+<!-- TRADING IDENTITIES -->
+
+<section class="identity-strip">
+    <div class="identity-card tech">
+        <h3><i class="fas fa-microchip"></i> BlackLogic Technologies</h3>
+        <p>
+            Consultation, professional design, media production
+            and digital systems engineering.
+        </p>
+    </div>
+
+    <div class="identity-card group">
+        <h3><i class="fas fa-helmet-safety"></i> BlackLogic Group</h3>
+        <p>
+            PPE and stationery supply, construction and
+            construction project management and administration.
+        </p>
+    </div>
+</section>
 
 <!-- MAIN -->
 
 <main class="main">
 
-
-<!-- CONSULTATION FORM CONTAINER -->
-
 <section class="form-container">
 
     <div id="formSection">
         <div class="form-heading">
-
-            <h2>
-                Start a BlackLogic Consultation
-            </h2>
+            <h2>Start a BlackLogic Enquiry</h2>
 
             <p>
-                Select the BlackLogic division you would like to consult,
-                then provide details about your requirement. Your
-                information will be submitted directly to BlackLogic Infrastructure Cloud.
+                Select the trading identity and service that best
+                matches your requirement. Provide your contact
+                information and describe what you need.
             </p>
-
         </div>
-
 
         <form id="consultForm">
 
             <!-- DIVISION SELECTOR -->
 
             <div class="division-field">
-
                 <div class="division-label">
-
                     <i class="fas fa-layer-group"></i>
-
                     <span>
-                        What would you like to consult BlackLogic about?
+                        Which BlackLogic identity would you like to consult?
                         <span class="required">*</span>
                     </span>
-
                 </div>
-
 
                 <div class="division-options">
 
-                    <!-- CONSULTATION -->
-
                     <div class="division-option">
-
-                        <input
-                            type="radio"
-                            id="consulting"
-                            name="division"
-                            value="BlackLogic Consultation — Business Consultation"
-                            required
-                        >
-
+                        <input type="radio" id="consulting"
+                            name="division" value="BlackLogic Technologies"
+                            required>
                         <label for="consulting">
-
                             <i class="fas fa-file-signature"></i>
-
-                            <strong>BlackLogic Consultation</strong>
-
-                            <span>
-                                Business Registration & Formalisation
-                            </span>
-
+                            <strong>Consultation</strong>
+                            <span>Business Registration & Formalisation</span>
                         </label>
-
                     </div>
 
-
-                    <!-- DESIGN -->
-
                     <div class="division-option">
-
-                        <input
-                            type="radio"
-                            id="design"
-                            name="division"
-                            value="BlackLogic Design — Professional Design"
-                            required
-                        >
-
+                        <input type="radio" id="design"
+                            name="division" value="BlackLogic Technologies">
                         <label for="design">
-
                             <i class="fas fa-pen-ruler"></i>
-
-                            <strong>BlackLogic Design</strong>
-
-                            <span>
-                                Branding & Business Materials
-                            </span>
-
+                            <strong>Design</strong>
+                            <span>Branding & Business Materials</span>
                         </label>
-
                     </div>
 
-
-                    <!-- MEDIA -->
-
                     <div class="division-option">
-
-                        <input
-                            type="radio"
-                            id="media"
-                            name="division"
-                            value="BlackLogic Media — Media Production"
-                            required
-                        >
-
+                        <input type="radio" id="media"
+                            name="division" value="BlackLogic Technologies">
                         <label for="media">
-
                             <i class="fas fa-photo-film"></i>
-
-                            <strong>BlackLogic Media</strong>
-
-                            <span>
-                                Content, Filming & Social Media
-                            </span>
-
+                            <strong>Media</strong>
+                            <span>Content & Social Media</span>
                         </label>
-
                     </div>
 
-
-                    <!-- ENGINEERING -->
+                    <div class="division-option">
+                        <input type="radio" id="engineering"
+                            name="division" value="BlackLogic Technologies">
+                        <label for="engineering">
+                            <i class="fas fa-microchip"></i>
+                            <strong>Engineering</strong>
+                            <span>Software, AI & Digital Systems</span>
+                        </label>
+                    </div>
 
                     <div class="division-option">
-
-                        <input
-                            type="radio"
-                            id="engineering"
-                            name="division"
-                            value="BlackLogic Engineering — Digital Systems Engineering"
-                            required
-                        >
-
-                        <label for="engineering">
-
-                            <i class="fas fa-microchip"></i>
-
-                            <strong>BlackLogic Engineering</strong>
-
-                            <span>
-                                Digital Systems, AI, Software & UX/UI
-                            </span>
-
+                        <input type="radio" id="group"
+                            name="division" value="BlackLogic Group">
+                        <label for="group">
+                            <i class="fas fa-helmet-safety"></i>
+                            <strong>BlackLogic Group</strong>
+                            <span>Supply & Construction</span>
                         </label>
-
                     </div>
 
                 </div>
 
                 <div class="division-help">
-                    Select the division that best matches your requirement.
-                    You can explain the full request below.
+                    Select the identity that best matches your requirement.
                 </div>
-
             </div>
 
+            <!-- BLACKLOGIC GROUP SERVICES -->
+
+            <div id="groupServiceField">
+
+                <div class="group-heading">
+                    <i class="fas fa-industry"></i>
+                    <strong>BlackLogic Group Services</strong>
+                </div>
+
+                <p class="group-description">
+                    Select the specific supply or construction-related
+                    service you would like to discuss.
+                </p>
+
+                <label for="groupService">
+                    Select a service <span class="required">*</span>
+                </label>
+
+                <select id="groupService">
+                    <option value="">Choose a Group service</option>
+                    <option value="PPE & Stationery Supply">
+                        PPE & Stationery Supply
+                    </option>
+                    <option value="Construction">
+                        Construction
+                    </option>
+                    <option value="Construction Project Management & Administration">
+                        Construction Project Management & Administration
+                    </option>
+                </select>
+
+                <p class="group-note">
+                    Construction services are subject to project scope,
+                    capacity and applicable registration or compliance
+                    requirements. CIDB preparation is currently underway.
+                </p>
+            </div>
 
             <!-- PERSONAL / BUSINESS DETAILS -->
 
             <div class="form-row">
-
                 <div class="field">
-
                     <label for="name">
                         Name & Surname <span class="required">*</span>
                     </label>
-
-                    <input
-                        type="text"
-                        id="name"
+                    <input type="text" id="name"
                         placeholder="Your full name"
-                        autocomplete="name"
-                        required
-                    >
-
+                        autocomplete="name" required>
                 </div>
-
 
                 <div class="field">
-
-                    <label for="company">
-                        Company / Organisation
-                    </label>
-
-                    <input
-                        type="text"
-                        id="company"
+                    <label for="company">Company / Organisation</label>
+                    <input type="text" id="company"
                         placeholder="Company name (if applicable)"
-                        autocomplete="organization"
-                    >
-
+                        autocomplete="organization">
                 </div>
-
             </div>
 
-
             <div class="form-row">
-
                 <div class="field">
-
                     <label for="contact">
                         Contact Details <span class="required">*</span>
                     </label>
-
-                    <input
-                        type="tel"
-                        id="contact"
+                    <input type="tel" id="contact"
                         placeholder="Phone / WhatsApp number"
-                        autocomplete="tel"
-                        required
-                    >
-
+                        autocomplete="tel" required>
                 </div>
 
-
                 <div class="field">
-
                     <label for="email">
                         Email Address <span class="required">*</span>
                     </label>
-
-                    <input
-                        type="email"
-                        id="email"
+                    <input type="email" id="email"
                         placeholder="you@company.com"
-                        autocomplete="email"
-                        required
-                    >
-
+                        autocomplete="email" required>
                 </div>
-
             </div>
-
 
             <!-- INDUSTRY -->
 
             <div class="field">
-
-                <label for="industry">
-                    Industry / Environment
-                </label>
+                <label for="industry">Industry / Environment</label>
 
                 <select id="industry">
-
-                    <option value="">
-                        Select an industry
-                    </option>
-
+                    <option value="">Select an industry</option>
                     <option>Security & Risk Operations</option>
                     <option>Mining</option>
                     <option>Construction</option>
@@ -1138,29 +1076,23 @@ a:focus{
                     <option>Retail & Commerce</option>
                     <option>Media & Entertainment</option>
                     <option>Other</option>
-
                 </select>
-
             </div>
 
-            <!-- CONSULTATION SESSIONS SELECTION -->
+            <!-- CONSULTATION SESSION -->
 
             <div class="field" style="margin-bottom:22px;">
-
                 <label>
-                    Would you like to schedule dedicated Consultation Sessions? <span class="required">*</span>
+                    Would you like to schedule a dedicated consultation
+                    session? <span class="required">*</span>
                 </label>
 
                 <div class="session-toggle-grid">
-
                     <div class="session-toggle-option">
-                        <input
-                            type="radio"
-                            id="sessionYes"
+                        <input type="radio" id="sessionYes"
                             name="consultationSession"
                             value="YES — Schedule Consultation Session"
-                            required
-                        >
+                            required>
                         <label for="sessionYes">
                             <i class="fas fa-calendar-check"></i>
                             YES
@@ -1168,439 +1100,504 @@ a:focus{
                     </div>
 
                     <div class="session-toggle-option">
-                        <input
-                            type="radio"
-                            id="sessionNo"
+                        <input type="radio" id="sessionNo"
                             name="consultationSession"
-                            value="NO — Requirement Overview Only"
-                            required
-                        >
+                            value="NO — Requirement Overview Only">
                         <label for="sessionNo">
                             <i class="fas fa-calendar-xmark"></i>
                             NO
                         </label>
                     </div>
-
                 </div>
-
             </div>
-
 
             <!-- REQUIREMENT -->
 
             <div class="field">
-
                 <label for="challenge">
                     Tell us what you need
                     <span class="required">*</span>
                 </label>
 
-                <textarea
-                    id="challenge"
-                    placeholder="Describe the business requirement, design work, media project, registration need, workflow, system, problem or opportunity you want to discuss..."
-                    required
-                ></textarea>
-
+                <textarea id="challenge"
+                    placeholder="Describe your requirement. For supply, include the products, quantities and specifications if known. For construction, describe the project, location and scope. For technology services, describe the system, business need or problem."
+                    required></textarea>
             </div>
 
-
-            <!-- ACTIONS -->
+            <!-- SUBMIT -->
 
             <div class="actions">
-
-                <button
-                    type="submit"
-                    id="submitBtn"
-                >
+                <button type="submit" id="submitBtn">
                     <span>Submit Enquiry</span>
                     <i class="fas fa-arrow-right"></i>
                 </button>
-
             </div>
 
         </form>
     </div>
 
-    <!-- SUCCESS & RECEIPT DISPLAY CARD -->
+    <!-- SUCCESS CARD -->
+
     <div class="success-card" id="successCard">
         <i class="fas fa-circle-check main-icon"></i>
-        <h3>Enquiry Submitted to Cloud</h3>
-        <p>Your consultation request has been written to the BlackLogic Infrastructure Cloud Dashboard.</p>
+        <h3>Enquiry Submitted Successfully</h3>
 
-        <div class="enquiry-badge" id="enquiryIdDisplay">BLCONS2026110000</div>
+        <p>
+            Your enquiry has been saved to the BlackLogic Infrastructure
+            Cloud Dashboard.
+        </p>
 
-        <p>Your official consultation receipt has been generated and downloaded. Our team will review your requirement.</p>
+        <div class="enquiry-badge" id="enquiryIdDisplay"></div>
 
-        <button type="button" onclick="window.location.reload();" style="max-width:300px; margin:0 auto;">
+        <p>
+            Your enquiry receipt has been generated. Our team will
+            review your requirement and follow up using your supplied
+            contact details.
+        </p>
+
+        <button type="button"
+            onclick="window.location.reload();"
+            style="max-width:300px;margin:0 auto;">
             Submit Another Enquiry
         </button>
     </div>
 
 </section>
 
-
 <!-- CONTACT PANEL -->
 
 <aside class="contact-panel">
 
     <div class="contact-heading">
-
-        <h2>
-            Connect With BlackLogic
-        </h2>
-
+        <h2>Connect With BlackLogic</h2>
         <p>
-            Choose the channel that works best for your consultation.
-            You can also contact BlackLogic directly using the details
-            below.
+            Contact our team directly for technology, supply,
+            construction and business-related enquiries.
         </p>
-
     </div>
 
-
-    <!-- GOOGLE BUSINESS -->
-
     <div class="contact-item">
-
         <div class="contact-icon">
             <i class="fas fa-building"></i>
         </div>
-
         <div class="contact-info">
-
-            <small>Google Business Name</small>
-
-            <span>
-                Blacklogic Technologies Pty Ltd
-            </span>
-
+            <small>Registered Legal Entity</small>
+            <span>BLACKLOGIC TECHNOLOGIES HARDWARE AND PROJECTS (PTY) LTD</span>
         </div>
-
     </div>
 
-
-    <!-- PHONE -->
-
     <div class="contact-item">
-
         <div class="contact-icon">
             <i class="fas fa-phone"></i>
         </div>
-
         <div class="contact-info">
-
             <small>Call BlackLogic</small>
-
-            <a href="tel:+27793110798">
-                079 311 0798
-            </a>
-
+            <a href="tel:+27793110798">079 311 0798</a>
         </div>
-
     </div>
 
-
-    <!-- WHATSAPP -->
-
     <div class="contact-item">
-
         <div class="contact-icon">
             <i class="fab fa-whatsapp"></i>
         </div>
-
         <div class="contact-info">
-
             <small>WhatsApp</small>
-
-            <a
-                href="https://wa.me/27606614909"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
+            <a href="https://wa.me/27606614909"
+                target="_blank" rel="noopener noreferrer">
                 060 661 4909
             </a>
-
         </div>
-
     </div>
 
-
-    <!-- EMAIL -->
-
     <div class="contact-item">
-
         <div class="contact-icon">
             <i class="fas fa-envelope"></i>
         </div>
-
         <div class="contact-info">
-
             <small>Email</small>
-
             <a href="mailto:blacklogictechnologies@gmail.com">
                 blacklogictechnologies@gmail.com
             </a>
-
         </div>
-
     </div>
-
 
     <!-- SOCIAL MEDIA -->
 
     <div class="social">
-
-        <h3>
-            Follow BlackLogic Technologies
-        </h3>
+        <h3>Follow BlackLogic Technologies</h3>
 
         <div class="social-links">
-
-            <a
-                href="https://www.tiktok.com/@blacklogictech"
-                class="social-link"
-                target="_blank"
+            <a href="https://www.tiktok.com/@blacklogictech"
+                class="social-link" target="_blank"
                 rel="noopener noreferrer"
-                aria-label="BlackLogic Technologies on TikTok"
-                title="@blacklogictech"
-            >
+                aria-label="BlackLogic Technologies on TikTok">
                 <i class="fab fa-tiktok"></i>
             </a>
 
-
-            <a
-                href="https://www.instagram.com/blacklogic_technologies/"
-                class="social-link"
-                target="_blank"
+            <a href="https://www.instagram.com/blacklogic_technologies/"
+                class="social-link" target="_blank"
                 rel="noopener noreferrer"
-                aria-label="BlackLogic Technologies on Instagram"
-                title="@blacklogic_technologies"
-            >
+                aria-label="BlackLogic Technologies on Instagram">
                 <i class="fab fa-instagram"></i>
             </a>
-
         </div>
 
         <div style="margin-top:12px;color:#777;font-size:.75rem;line-height:1.8;">
-
             TikTok: @blacklogictech<br>
             Instagram: @blacklogic_technologies
-
         </div>
-
     </div>
-
 
     <!-- BUSINESS IDENTITY -->
 
     <div class="business-card">
-
-        <small>
-            BlackLogic Divisions
-        </small>
+        <small>Trading Identities</small>
 
         <strong>
-            Consultation • Design • Media • Engineering
+            BlackLogic Technologies<br>
+            BlackLogic Group
         </strong>
 
+        <p class="legal">
+            Two trading identities operating under one registered
+            legal entity. All formal contracts and transactions
+            remain subject to the registered company's legal identity.
+        </p>
     </div>
 
 </aside>
 
 </main>
 
-
 <!-- TRUST -->
 
 <section class="trust">
-
-    <div class="trust-title">
-        BlackLogic Technologies
-    </div>
+    <div class="trust-title">BlackLogic Capabilities</div>
 
     <div class="trust-grid">
-
-        <div class="trust-item">
-            Business Consultation
-        </div>
-
-        <div class="trust-item">
-            Professional Design
-        </div>
-
-        <div class="trust-item">
-            Media Production
-        </div>
-
-        <div class="trust-item">
-            Digital Systems Engineering
-        </div>
-
-        <div class="trust-item">
-            Artificial Intelligence
-        </div>
-
-        <div class="trust-item">
-            Digital Infrastructure
-        </div>
-
+        <div class="trust-item">Business Consultation</div>
+        <div class="trust-item">Professional Design</div>
+        <div class="trust-item">Media Production</div>
+        <div class="trust-item">Digital Systems Engineering</div>
+        <div class="trust-item">Artificial Intelligence</div>
+        <div class="trust-item">PPE & Stationery Supply</div>
+        <div class="trust-item">Construction</div>
+        <div class="trust-item">Project Management & Administration</div>
     </div>
-
 </section>
-
 
 <!-- FOOTER -->
 
 <footer class="footer">
-
-    <strong>
-        BlackLogic Technologies Pty Ltd
-    </strong>
-
+    <strong>BLACKLOGIC TECHNOLOGIES HARDWARE AND PROJECTS (PTY) LTD</strong>
     <br>
-
-    Consultation. Design. Media. Engineering.
-
+    Trading as BlackLogic Technologies and BlackLogic Group.
     <br><br>
-
+    Digital Infrastructure. Supply. Construction.
+    <br><br>
     © 2026 BlackLogic Technologies. All rights reserved.
-
 </footer>
 
 <!-- FIREBASE REALTIME CLOUD INTEGRATION -->
+
 <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyDgPvBHxMVhOBkI4pGrekMFggqn1ifgqPE",
-      authDomain: "blacklogic-5bdbe.firebaseapp.com",
-      databaseURL: "https://blacklogic-5bdbe-default-rtdb.firebaseio.com",
-      projectId: "blacklogic-5bdbe",
-      storageBucket: "blacklogic-5bdbe.firebasestorage.app",
-      messagingSenderId: "10978908004",
-      appId: "1:10978908004:web:eb223b6d510aafabb84c71",
-      measurementId: "G-JYP6MJWMDB"
-    };
+import {
+    getDatabase,
+    ref,
+    push,
+    set
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig);
-    const database = getDatabase(app);
+const firebaseConfig = {
+    apiKey: "AIzaSyDgPvBHxMVhOBkI4pGrekMFggqn1ifgqPE",
+    authDomain: "blacklogic-5bdbe.firebaseapp.com",
+    databaseURL: "https://blacklogic-5bdbe-default-rtdb.firebaseio.com",
+    projectId: "blacklogic-5bdbe",
+    storageBucket: "blacklogic-5bdbe.firebasestorage.app",
+    messagingSenderId: "10978908004",
+    appId: "1:10978908004:web:eb223b6d510aafabb84c71",
+    measurementId: "G-JYP6MJWMDB"
+};
 
-    const form = document.getElementById("consultForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const formSection = document.getElementById("formSection");
-    const successCard = document.getElementById("successCard");
-    const enquiryIdDisplay = document.getElementById("enquiryIdDisplay");
+// INITIALIZE FIREBASE
 
-    // Generate Enquiry ID: BLCONS202611....
-    function generateEnquiryId() {
-        const hexSuffix = Math.floor(1000 + Math.random() * 9000).toString(16).toUpperCase();
-        const randDigits = Math.floor(1000 + Math.random() * 9000);
-        return `BLCONS202611${randDigits}${hexSuffix}`;
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+
+// ELEMENTS
+
+const form = document.getElementById("consultForm");
+const submitBtn = document.getElementById("submitBtn");
+const formSection = document.getElementById("formSection");
+const successCard = document.getElementById("successCard");
+const enquiryIdDisplay = document.getElementById("enquiryIdDisplay");
+
+const groupServiceField = document.getElementById("groupServiceField");
+const groupServiceSelect = document.getElementById("groupService");
+
+// DIVISION SELECTION
+
+const divisionRadios = document.querySelectorAll(
+    'input[name="division"]'
+);
+
+function updateDivisionSelection(){
+
+    const selected = document.querySelector(
+        'input[name="division"]:checked'
+    );
+
+    const isGroup = selected && selected.value === "BlackLogic Group";
+
+    groupServiceField.classList.toggle("visible", !!isGroup);
+    groupServiceSelect.required = !!isGroup;
+
+    if(!isGroup){
+        groupServiceSelect.value = "";
     }
+}
 
-    // Download Text Receipt
-    function downloadReceipt(data) {
-        const receiptText = `================================================================
-BLACKLOGIC TECHNOLOGIES HARDWARE & PROJECTS (PTY) LTD
-OFFICIAL CONSULTATION & ENGINEERING ENQUIRY RECEIPT
+divisionRadios.forEach(radio => {
+    radio.addEventListener("change", updateDivisionSelection);
+});
+
+// GENERATE ENQUIRY REFERENCE
+
+function generateEnquiryId(){
+
+    const datePart = new Date()
+        .toISOString()
+        .slice(0,10)
+        .replace(/-/g,"");
+
+    const randomPart = Math.floor(
+        100000 + Math.random() * 900000
+    );
+
+    return `BLENQ${datePart}${randomPart}`;
+}
+
+// DOWNLOAD ENQUIRY RECEIPT
+
+function downloadReceipt(data){
+
+    const receiptText = `
+================================================================
+BLACKLOGIC TECHNOLOGIES HARDWARE AND PROJECTS (PTY) LTD
+OFFICIAL BUSINESS ENQUIRY RECEIPT
 ================================================================
 
-Enquiry Ref ID        : ${data.enquiryId}
+Enquiry Reference     : ${data.enquiryId}
 Timestamp             : ${new Date(data.timestamp).toLocaleString("en-ZA")}
 
-1. CONSULTATION DETAILS
+1. BUSINESS DETAILS
 ----------------------------------------------------------------
-Division Requested    : ${data.division}
-Consultation Sessions : ${data.consultationSession}
+Trading Identity      : ${data.division}
+Service Requested     : ${data.service}
+
+2. ENQUIRY DETAILS
+----------------------------------------------------------------
+Consultation Session  : ${data.consultationSession}
 Industry / Sector     : ${data.industry || "Not specified"}
 
-2. CONTACT INFORMATION
+3. CONTACT INFORMATION
 ----------------------------------------------------------------
 Name & Surname        : ${data.name}
 Company / Entity      : ${data.company || "N/A"}
 Contact Number        : ${data.contact}
 Email Address         : ${data.email}
 
-3. REQUIREMENT OVERVIEW
+4. REQUIREMENT OVERVIEW
 ----------------------------------------------------------------
 ${data.challenge}
 
 ================================================================
-BlackLogic Infrastructure Dashboard Sync Status: ACTIVE [100%]
-Digital Infrastructure. Engineered for Impact.
-================================================================`;
+BLACKLOGIC ENQUIRY RECORD
+Submission Status     : Successfully saved to Firebase
+Reference             : ${data.enquiryId}
 
-        const blob = new Blob([receiptText], { type: "text/plain;charset=utf-8" });
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = `BlackLogic_Consultation_Receipt_${data.enquiryId}.txt`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+BlackLogic Technologies | BlackLogic Group
+Digital Infrastructure. Supply. Construction.
+================================================================
+
+IMPORTANT:
+This receipt confirms submission of an enquiry only.
+It does not constitute a quotation, purchase order,
+service agreement or confirmation of project acceptance.
+`;
+
+    const blob = new Blob(
+        [receiptText],
+        {type:"text/plain;charset=utf-8"}
+    );
+
+    const link = document.createElement("a");
+
+    const url = URL.createObjectURL(blob);
+
+    link.href = url;
+    link.download = `BlackLogic_Enquiry_Receipt_${data.enquiryId}.txt`;
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+}
+
+// FORM SUBMISSION
+
+form.addEventListener("submit", async function(event){
+
+    event.preventDefault();
+
+    if(!form.checkValidity()){
+        form.reportValidity();
+        return;
     }
 
-    form.addEventListener("submit", async function(event) {
-        event.preventDefault();
+    const selectedDivision = document.querySelector(
+        'input[name="division"]:checked'
+    );
 
-        if (!form.checkValidity()) {
-            form.reportValidity();
-            return;
-        }
+    const selectedSession = document.querySelector(
+        'input[name="consultationSession"]:checked'
+    );
 
-        const selectedDivision = document.querySelector('input[name="division"]:checked');
-        if (!selectedDivision) {
-            alert("Please select the BlackLogic division you would like to consult.");
-            return;
-        }
+    if(!selectedDivision){
+        alert("Please select a BlackLogic trading identity.");
+        return;
+    }
 
-        const selectedSession = document.querySelector('input[name="consultationSession"]:checked');
-        if (!selectedSession) {
-            alert("Please indicate whether you would like to schedule Consultation Sessions.");
-            return;
-        }
+    const isGroup = selectedDivision.value === "BlackLogic Group";
 
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Writing to Infrastructure Cloud...`;
+    const selectedGroupService = groupServiceSelect.value;
 
-        const enquiryId = generateEnquiryId();
-        const timestamp = new Date().toISOString();
+    if(isGroup && !selectedGroupService){
+        alert("Please select a BlackLogic Group service.");
+        groupServiceSelect.focus();
+        return;
+    }
 
-        const data = {
-            enquiryId: enquiryId,
-            timestamp: timestamp,
-            division: selectedDivision.value,
-            consultationSession: selectedSession.value,
-            name: document.getElementById("name").value.trim(),
-            company: document.getElementById("company").value.trim(),
-            contact: document.getElementById("contact").value.trim(),
-            email: document.getElementById("email").value.trim(),
-            industry: document.getElementById("industry").value.trim(),
-            challenge: document.getElementById("challenge").value.trim()
+    if(!selectedSession){
+        alert("Please select your consultation session preference.");
+        return;
+    }
+
+    // PREVENT DOUBLE SUBMISSION
+
+    submitBtn.disabled = true;
+
+    submitBtn.innerHTML = `
+        <i class="fas fa-spinner fa-spin"></i>
+        Saving Enquiry to Infrastructure Cloud...
+    `;
+
+    const enquiryId = generateEnquiryId();
+    const timestamp = new Date().toISOString();
+
+    // SERVICE CLASSIFICATION
+
+    let service = "";
+
+    if(isGroup){
+
+        service = selectedGroupService;
+
+    }else{
+
+        const serviceMap = {
+            consulting: "Business Consultation",
+            design: "Professional Design",
+            media: "Media Production",
+            engineering: "Digital Systems Engineering"
         };
 
-        try {
-            // Push record to Firebase Realtime Database (/consultations)
-            const consultRef = ref(database, 'consultations');
-            const newConsultRef = push(consultRef);
-            await set(newConsultRef, data);
+        const selectedId = selectedDivision.id;
 
-            // Download official receipt
-            downloadReceipt(data);
+        service = serviceMap[selectedId] || "General Enquiry";
+    }
 
-            // Render Success State
-            enquiryIdDisplay.textContent = enquiryId;
-            formSection.style.display = "none";
-            successCard.style.display = "block";
+    // ENQUIRY RECORD
 
-        } catch (error) {
-            console.error("Firebase Sync Error:", error);
-            alert("Failed to submit enquiry to BlackLogic Cloud. Please check your internet connection.");
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = `<span>Submit Enquiry</span> <i class="fas fa-arrow-right"></i>`;
-        }
-    });
+    const data = {
+
+        enquiryId: enquiryId,
+
+        timestamp: timestamp,
+
+        division: selectedDivision.value,
+
+        service: service,
+
+        consultationSession: selectedSession.value,
+
+        name: document.getElementById("name").value.trim(),
+
+        company: document.getElementById("company").value.trim(),
+
+        contact: document.getElementById("contact").value.trim(),
+
+        email: document.getElementById("email").value.trim(),
+
+        industry: document.getElementById("industry").value.trim(),
+
+        challenge: document.getElementById("challenge").value.trim(),
+
+        status: "New",
+
+        source: "Website Consultation Portal"
+
+    };
+
+    try{
+
+        // SAVE TO EXISTING FIREBASE DESTINATION
+
+        const consultRef = ref(database, "consultations");
+
+        const newConsultRef = push(consultRef);
+
+        await set(newConsultRef, data);
+
+        // GENERATE RECEIPT ONLY AFTER SUCCESSFUL SAVE
+
+        downloadReceipt(data);
+
+        // DISPLAY SUCCESS
+
+        enquiryIdDisplay.textContent = enquiryId;
+
+        formSection.style.display = "none";
+
+        successCard.style.display = "block";
+
+        successCard.scrollIntoView({
+            behavior:"smooth",
+            block:"center"
+        });
+
+    }catch(error){
+
+        console.error("Firebase Enquiry Error:", error);
+
+        alert(
+            "We could not save your enquiry. Please check your internet connection and try again."
+        );
+
+        submitBtn.disabled = false;
+
+        submitBtn.innerHTML = `
+            <span>Submit Enquiry</span>
+            <i class="fas fa-arrow-right"></i>
+        `;
+    }
+
+});
 </script>
 
 </body>
