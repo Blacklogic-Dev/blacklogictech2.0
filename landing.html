@@ -5,25 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BlackLogic Technologies | Digital Infrastructure Solutions</title>
 <meta name="description" content="BlackLogic Technologies is a South African digital infrastructure engineering company delivering business consultation, branding, media production and digital systems engineering across South Africa and Africa.">
-<meta name="keywords" content="BlackLogic Technologies, BlackLogic Consultation, BlackLogic Design, BlackLogic Media, BlackLogic Engineering, BlackLogic Business Network, business registration South Africa, procurement readiness, CIPC, SARS, CSD, B-BBEE, business documentation, branding, marketing assets, media production, social media management, digital infrastructure, MoneyBiz, Luxury Group, Black Empowerment Portal, African Institution of Technology, Bonvinco Tactical Response, Bovinco Holdings">
+<meta name="keywords" content="BlackLogic Technologies, BlackLogic Consultation, BlackLogic Design, BlackLogic Media, BlackLogic Engineering, BlackLogic Business Network, Digital Mall, MoneyBiz, Luxury Group, business registration South Africa, procurement readiness, CIPC, SARS, CSD, B-BBEE, digital infrastructure">
 <meta name="author" content="BlackLogic Technologies">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#050505">
 <link rel="canonical" href="https://blacklogictechnologies.netlify.app/landing.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="BlackLogic Technologies | Digital Infrastructure Engineering">
-<meta property="og:description" content="Business consultation, branding, media production and digital infrastructure engineering delivered through four specialised divisions.">
+<meta property="og:description" content="Business consultation, branding, media production and digital infrastructure engineering.">
 <meta property="og:site_name" content="BlackLogic Technologies">
 <meta property="og:locale" content="en_ZA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BlackLogic Technologies | Digital Infrastructure Engineering">
 <meta name="twitter:description" content="Consultation, Design, Media and Engineering — one technology ecosystem.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<style>
 
+<style>
 *{
 margin:0;
 padding:0;
@@ -31,9 +32,7 @@ box-sizing:border-box;
 font-family:"Poppins",sans-serif;
 }
 
-html{
-scroll-behavior:smooth;
-}
+html{scroll-behavior:smooth;}
 
 body{
 background:#050505;
@@ -41,10 +40,7 @@ color:#fff;
 overflow-x:hidden;
 }
 
-/* ================================
-   DRAWER
-================================ */
-
+/* DRAWER */
 .hamburger{
 position:fixed;
 top:20px;
@@ -56,9 +52,7 @@ z-index:1001;
 transition:.3s ease;
 }
 
-.hamburger:hover{
-transform:scale(1.08);
-}
+.hamburger:hover{transform:scale(1.08);}
 
 .side-drawer{
 position:fixed;
@@ -98,14 +92,9 @@ color:#fff;
 padding-left:30px;
 }
 
-.drawer-open{
-left:0;
-}
+.drawer-open{left:0;}
 
-/* ================================
-   HERO (3-IMAGE 5s ROTATION)
-================================ */
-
+/* HERO */
 .banner{
 min-height:450px;
 display:flex;
@@ -131,7 +120,7 @@ background-size:cover;
 background-repeat:no-repeat;
 opacity:0;
 transform:scale(1.03);
-transition:opacity .9s ease, transform 5s ease;
+transition:opacity .9s ease,transform 5s ease;
 }
 
 .banner-slide.active{
@@ -144,11 +133,7 @@ content:"";
 position:absolute;
 inset:0;
 z-index:1;
-background:linear-gradient(
-to bottom,
-rgba(0,0,0,.48),
-rgba(0,0,0,.92)
-);
+background:linear-gradient(to bottom,rgba(0,0,0,.48),rgba(0,0,0,.92));
 pointer-events:none;
 }
 
@@ -166,8 +151,20 @@ line-height:1.2;
 margin-bottom:18px;
 }
 
-.banner h1 span{
+.banner h1 .typewriter{
 color:#00c8d7;
+display:inline-block;
+min-width:1ch;
+}
+
+.typewriter-cursor{
+display:inline-block;
+color:#00c8d7;
+animation:cursorBlink .8s steps(2,start) infinite;
+}
+
+@keyframes cursorBlink{
+to{visibility:hidden;}
 }
 
 .banner p{
@@ -201,10 +198,7 @@ background:#00c8d7;
 transform:scale(1.2);
 }
 
-/* ================================
-   MAIN SECTION
-================================ */
-
+/* MAIN SECTION */
 .portal-section{
 padding:75px 20px;
 text-align:center;
@@ -224,10 +218,7 @@ font-size:.98rem;
 line-height:1.8;
 }
 
-/* ================================
-   DIVISION
-================================ */
-
+/* DIVISIONS */
 .division{
 max-width:1300px;
 margin:0 auto 85px;
@@ -235,9 +226,7 @@ text-align:left;
 scroll-margin-top:35px;
 }
 
-.division-header{
-margin-bottom:28px;
-}
+.division-header{margin-bottom:28px;}
 
 .division-number{
 display:block;
@@ -256,9 +245,7 @@ color:#fff;
 margin-bottom:10px;
 }
 
-.division-title span{
-color:#00c8d7;
-}
+.division-title span{color:#00c8d7;}
 
 .division-description{
 color:#999;
@@ -267,10 +254,24 @@ line-height:1.8;
 max-width:900px;
 }
 
-/* ================================
-   DYNAMIC LOGO COLLAGE GALLERY
-================================ */
+/* SUBSECTION HEADINGS */
+.subsection-heading{
+font-size:1.35rem;
+font-weight:700;
+color:#fff;
+margin:38px 0 20px;
+}
 
+.subsection-heading span{color:#00c8d7;}
+
+.portfolio-intro{
+color:#999;
+font-size:.9rem;
+line-height:1.7;
+margin:-8px 0 22px;
+}
+
+/* DESIGN GALLERY */
 .logo-dynamic-gallery{
 display:flex;
 flex-direction:column;
@@ -287,17 +288,9 @@ gap:14px;
 min-width:0;
 }
 
-.collage-row-top{
-grid-template-columns:1fr 2fr;
-}
-
-.collage-row-mid{
-grid-template-columns:2fr 1fr;
-}
-
-.collage-row-bot{
-grid-template-columns:repeat(3, minmax(0, 1fr));
-}
+.collage-row-top{grid-template-columns:1fr 2fr;}
+.collage-row-mid{grid-template-columns:2fr 1fr;}
+.collage-row-bot{grid-template-columns:repeat(3,minmax(0,1fr));}
 
 .logo-tile{
 position:relative;
@@ -324,23 +317,12 @@ display:block;
 transition:transform .45s ease;
 }
 
-.logo-tile:hover img{
-transform:scale(1.04);
-}
+.logo-tile:hover img{transform:scale(1.04);}
+.tile-h-top{height:220px;}
+.tile-h-mid{height:230px;}
+.tile-h-bot{height:200px;}
 
-.tile-h-top{
-height:220px;
-}
-
-.tile-h-mid{
-height:230px;
-}
-
-.tile-h-bot{
-height:200px;
-}
-
-/* Lightbox Modal for Gallery */
+/* GALLERY LIGHTBOX */
 .gallery-modal{
 position:fixed;
 inset:0;
@@ -352,9 +334,7 @@ padding:20px;
 z-index:2000;
 }
 
-.gallery-modal.open{
-display:flex;
-}
+.gallery-modal.open{display:flex;}
 
 .gallery-modal-box{
 background:#0d0d0d;
@@ -390,19 +370,12 @@ font-size:1.1rem;
 cursor:pointer;
 }
 
-/* ================================
-   GRID
-================================ */
-
+/* GRIDS AND CARDS */
 .portal-grid{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
 gap:30px;
 }
-
-/* ================================
-   CARD
-================================ */
 
 .portal-card{
 background:#0d0d0d;
@@ -436,24 +409,14 @@ display:block;
 transition:.45s ease;
 }
 
-.portal-card:hover .card-image{
-transform:scale(1.04);
-}
+.portal-card:hover .card-image{transform:scale(1.04);}
 
 .card-overlay{
 position:absolute;
 inset:0;
-background:linear-gradient(
-to top,
-rgba(0,0,0,.65),
-transparent 55%
-);
+background:linear-gradient(to top,rgba(0,0,0,.65),transparent 55%);
 pointer-events:none;
 }
-
-/* ================================
-   STATUS
-================================ */
 
 .status{
 position:absolute;
@@ -468,10 +431,6 @@ font-size:.7rem;
 font-weight:600;
 letter-spacing:.5px;
 }
-
-/* ================================
-   CARD CONTENT
-================================ */
 
 .card-content{
 padding:24px;
@@ -493,10 +452,6 @@ font-size:.91rem;
 line-height:1.7;
 margin-bottom:22px;
 }
-
-/* ================================
-   SOLUTION BUTTON
-================================ */
 
 .solution-btn{
 margin-top:auto;
@@ -520,14 +475,116 @@ transform:translateY(-3px);
 box-shadow:0 0 18px rgba(0,200,215,.35);
 }
 
-.solution-btn i{
+.solution-btn i{font-size:.8rem;}
+
+/* DESIGN SLIDER */
+.design-slider{
+position:relative;
+width:100%;
+overflow:hidden;
+border-radius:18px;
+border:1px solid rgba(0,200,215,.18);
+background:#0d0d0d;
+}
+
+.design-track{
+display:flex;
+width:max-content;
+animation:designSlide 30s linear infinite;
+}
+
+.design-slider:hover .design-track{animation-play-state:paused;}
+
+.design-slide{
+width:min(520px,80vw);
+height:330px;
+flex-shrink:0;
+position:relative;
+overflow:hidden;
+}
+
+.design-slide img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+.design-slide::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(to top,rgba(0,0,0,.65),transparent 55%);
+pointer-events:none;
+}
+
+@keyframes designSlide{
+0%{transform:translateX(0);}
+100%{transform:translateX(-50%);}
+}
+
+.design-label{
+position:absolute;
+left:20px;
+bottom:18px;
+z-index:2;
+color:#fff;
+font-size:.85rem;
+font-weight:600;
+letter-spacing:.5px;
+}
+
+.design-description{
+color:#999;
+font-size:.92rem;
+line-height:1.75;
+margin-top:18px;
+}
+
+/* CLIENT COUNTER */
+.client-counter{
+display:flex;
+align-items:center;
+gap:18px;
+margin:25px 0;
+padding:22px 25px;
+background:#0d0d0d;
+border:1px solid rgba(0,200,215,.2);
+border-radius:16px;
+width:fit-content;
+}
+
+.client-counter-number{
+color:#00c8d7;
+font-size:2.6rem;
+font-weight:800;
+line-height:1;
+min-width:2ch;
+}
+
+.client-counter-label{
+color:#ccc;
+font-size:.9rem;
+line-height:1.5;
+}
+
+.client-name-list{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin:18px 0 25px;
+}
+
+.client-name{
+padding:9px 14px;
+border:1px solid rgba(0,200,215,.22);
+border-radius:25px;
+background:#0d0d0d;
+color:#ddd;
 font-size:.8rem;
 }
 
-/* ================================
-   EVIDENCE GRID
-================================ */
-
+/* CONSULTING EVIDENCE */
 .consulting-grid{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
@@ -543,7 +600,7 @@ display:flex;
 flex-direction:column;
 }
 
-.consulting-card > img{
+.consulting-card>img{
 width:100%;
 height:220px;
 object-fit:cover;
@@ -596,10 +653,7 @@ object-fit:cover;
 border-radius:4px;
 }
 
-/* ================================
-   CONSULTATION HIGHLIGHTS
-================================ */
-
+/* HIGHLIGHTS */
 .consultation-highlights{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
@@ -632,87 +686,7 @@ font-size:.85rem;
 line-height:1.7;
 }
 
-/* ================================
-   DESIGN SLIDER
-================================ */
-
-.design-slider{
-position:relative;
-width:100%;
-overflow:hidden;
-border-radius:18px;
-border:1px solid rgba(0,200,215,.18);
-background:#0d0d0d;
-}
-
-.design-track{
-display:flex;
-width:max-content;
-animation:designSlide 30s linear infinite;
-}
-
-.design-slider:hover .design-track{
-animation-play-state:paused;
-}
-
-.design-slide{
-width:min(520px,80vw);
-height:330px;
-flex-shrink:0;
-position:relative;
-overflow:hidden;
-}
-
-.design-slide img{
-width:100%;
-height:100%;
-object-fit:cover;
-display:block;
-}
-
-.design-slide::after{
-content:"";
-position:absolute;
-inset:0;
-background:linear-gradient(
-to top,
-rgba(0,0,0,.65),
-transparent 55%
-);
-pointer-events:none;
-}
-
-@keyframes designSlide{
-0%{
-transform:translateX(0);
-}
-100%{
-transform:translateX(-50%);
-}
-}
-
-.design-label{
-position:absolute;
-left:20px;
-bottom:18px;
-z-index:2;
-color:#fff;
-font-size:.85rem;
-font-weight:600;
-letter-spacing:.5px;
-}
-
-.design-description{
-color:#999;
-font-size:.92rem;
-line-height:1.75;
-margin-top:18px;
-}
-
-/* ================================
-   MEDIA PLATFORMS
-================================ */
-
+/* MEDIA PLATFORMS */
 .platform-list{
 display:flex;
 flex-wrap:wrap;
@@ -732,75 +706,9 @@ color:#ccc;
 font-size:.82rem;
 }
 
-.platform-item i{
-color:#00c8d7;
-}
+.platform-item i{color:#00c8d7;}
 
-/* ================================
-   SECTION LABEL
-================================ */
-
-.subsection-heading{
-font-size:1.35rem;
-font-weight:700;
-color:#fff;
-margin:38px 0 20px;
-}
-
-.subsection-heading span{
-color:#00c8d7;
-}
-
-/* ================================
-   DIVISION CTA
-================================ */
-
-.division-cta{
-margin-top:30px;
-text-align:center;
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:14px;
-align-items:center;
-}
-
-.division-cta p{
-width:100%;
-color:#777;
-font-size:.9rem;
-margin-bottom:6px;
-}
-
-.division-cta a{
-display:inline-flex;
-align-items:center;
-gap:10px;
-padding:13px 28px;
-background:#00c8d7;
-color:#000;
-text-decoration:none;
-font-weight:700;
-border-radius:35px;
-transition:.3s ease;
-font-size:.85rem;
-}
-
-.division-cta a.secondary-link{
-background:transparent;
-color:#00c8d7;
-border:1px solid rgba(0,200,215,.55);
-}
-
-.division-cta a:hover{
-transform:translateY(-3px);
-box-shadow:0 0 20px rgba(0,200,215,.35);
-}
-
-/* ================================
-   BUSINESS VERIFIED LISTINGS & NETWORK GRID
-================================ */
-
+/* VERIFIED LISTINGS AND BUSINESS NETWORK */
 .verified-network-section{
 max-width:1300px;
 margin:65px auto 55px;
@@ -810,7 +718,7 @@ text-align:left;
 
 .verified-grid{
 display:grid;
-grid-template-columns:repeat(2, minmax(0, 1fr));
+grid-template-columns:repeat(2,minmax(0,1fr));
 gap:28px;
 }
 
@@ -845,9 +753,7 @@ display:block;
 transition:transform .45s ease;
 }
 
-.verified-feature-card:hover .verified-img-wrap img{
-transform:scale(1.04);
-}
+.verified-feature-card:hover .verified-img-wrap img{transform:scale(1.04);}
 
 .verified-card-body{
 padding:26px;
@@ -858,7 +764,7 @@ flex:1;
 
 .network-pillars{
 display:grid;
-grid-template-columns:repeat(3, minmax(0, 1fr));
+grid-template-columns:repeat(3,minmax(0,1fr));
 gap:10px;
 margin:14px 0 20px;
 }
@@ -884,10 +790,7 @@ font-size:.76rem;
 line-height:1.5;
 }
 
-/* ================================
-   MAIN CTA
-================================ */
-
+/* CENTRAL CTA */
 .cta{
 margin-top:15px;
 text-align:center;
@@ -915,10 +818,7 @@ transform:translateY(-3px);
 box-shadow:0 0 20px rgba(0,200,215,.35);
 }
 
-/* ================================
-   FOOTER
-================================ */
-
+/* FOOTER */
 .footer{
 margin-top:40px;
 padding:30px 20px;
@@ -930,157 +830,50 @@ letter-spacing:.7px;
 line-height:1.8;
 }
 
-/* ================================
-   MOBILE & TABLET RESPONSIVENESS
-================================ */
-
+/* RESPONSIVENESS */
 @media(max-width:900px){
-.verified-grid{
-grid-template-columns:1fr;
-}
-.network-pillars{
-grid-template-columns:1fr;
-}
+.verified-grid{grid-template-columns:1fr;}
+.network-pillars{grid-template-columns:1fr;}
 }
 
 @media(max-width:768px){
-
-.banner{
-min-height:390px;
-}
-
-.banner h1{
-font-size:2rem;
-}
-
-.banner p{
-font-size:.92rem;
-}
-
-.portal-section{
-padding:60px 16px;
-}
-
-.portal-section h2{
-font-size:1.8rem;
-}
-
-.portal-subtitle{
-font-size:.88rem;
-margin-bottom:40px;
-}
-
-.division{
-margin-bottom:65px;
-}
-
-.division-title{
-font-size:1.7rem;
-}
-
-/* Dynamic Collage on Mobile: preserves 1:2, 2:1, and 3-column rhythm cleanly */
-.logo-dynamic-gallery{
-gap:10px;
-padding:10px;
-border-radius:16px;
-}
-
-.collage-row{
-gap:10px;
-}
-
-.logo-tile{
-border-radius:13px;
-}
-
-.tile-h-top{
-height:145px;
-}
-
-.tile-h-mid{
-height:150px;
-}
-
-.tile-h-bot{
-height:115px;
-}
-
-.portal-grid,
-.consulting-grid{
-grid-template-columns:1fr;
-gap:22px;
-}
-
-.card-image{
-height:190px;
-}
-
-.design-slide{
-height:240px;
-width:84vw;
-}
-
-.verified-network-section{
-padding:0 16px;
-margin:50px auto 40px;
-}
-
-.verified-img-wrap{
-height:195px;
-}
-
-.verified-card-body{
-padding:20px;
-}
-
-.division-cta a,
-.division-cta a.secondary-link{
-width:100%;
-justify-content:center;
-}
-
+.banner{min-height:390px;}
+.banner h1{font-size:2rem;}
+.banner p{font-size:.92rem;}
+.portal-section{padding:60px 16px;}
+.portal-section h2{font-size:1.8rem;}
+.portal-subtitle{font-size:.88rem;margin-bottom:40px;}
+.division{margin-bottom:65px;}
+.division-title{font-size:1.7rem;}
+.logo-dynamic-gallery{gap:10px;padding:10px;border-radius:16px;}
+.collage-row{gap:10px;}
+.logo-tile{border-radius:13px;}
+.tile-h-top{height:145px;}
+.tile-h-mid{height:150px;}
+.tile-h-bot{height:115px;}
+.portal-grid,.consulting-grid{grid-template-columns:1fr;gap:22px;}
+.card-image{height:190px;}
+.design-slide{height:240px;width:84vw;}
+.verified-network-section{padding:0 16px;margin:50px auto 40px;}
+.verified-img-wrap{height:195px;}
+.verified-card-body{padding:20px;}
+.client-counter{padding:18px;}
+.client-counter-number{font-size:2.2rem;}
 }
 
 @media(max-width:500px){
-
-.banner h1{
-font-size:1.7rem;
+.banner h1{font-size:1.7rem;}
+.banner p{font-size:.85rem;}
+.tile-h-top{height:125px;}
+.tile-h-mid{height:130px;}
+.tile-h-bot{height:95px;}
+.card-content,.consulting-content{padding:20px;}
 }
 
-.banner p{
-font-size:.85rem;
-}
-
-.tile-h-top{
-height:125px;
-}
-
-.tile-h-mid{
-height:130px;
-}
-
-.tile-h-bot{
-height:95px;
-}
-
-.card-content{
-padding:20px;
-}
-
-.consulting-content{
-padding:20px;
-}
-
-}
-
-/* ================================
-   ACCESSIBILITY
-================================ */
-
+/* ACCESSIBILITY */
 .solution-btn,
 .side-drawer a,
 .hamburger,
-.division-cta a,
 .cta a,
 .banner-dot{
 outline-offset:3px;
@@ -1089,51 +882,32 @@ outline-offset:3px;
 .solution-btn:focus,
 .side-drawer a:focus,
 .hamburger:focus,
-.division-cta a:focus,
 .cta a:focus,
 .banner-dot:focus{
 outline:2px solid #00c8d7;
 }
 
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto;}
+*{
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+transition-duration:.01ms!important;
+}
+}
 </style>
 </head>
+
 <body>
 
-<!-- ================================
-     NAVIGATION
-================================ -->
-
-<nav class="side-drawer"
-     id="drawer"
-     aria-label="Main navigation">
-  <a href="landing.html">
-    <i class="fas fa-layer-group"></i>
-    Infrastructure Solutions
-  </a>
-  <a href="capable.html">
-    <i class="fas fa-box"></i>
-    Engineering Capabilities
-  </a>
-  <a href="verified.html">
-    <i class="fas fa-building-circle-check"></i>
-    Verified Business Listings
-  </a>
-  <a href="testimonial.html">
-    <i class="fas fa-chart-line"></i>
-    Case Studies
-  </a>
-  <a href="consult.html">
-    <i class="fas fa-headset"></i>
-    Consultation
-  </a>
-  <a href="profile.html">
-    <i class="fas fa-building"></i>
-    Company Profile
-  </a>
-  <a href="group.html">
-    <i class="fas fa-helmet-safety"></i>
-    BlackLogic Group
-  </a>
+<!-- NAVIGATION -->
+<nav class="side-drawer" id="drawer" aria-label="Main navigation">
+<a href="landing.html"><i class="fas fa-layer-group"></i>Infrastructure Solutions</a>
+<a href="capable.html"><i class="fas fa-box"></i>Engineering Capabilities</a>
+<a href="verified.html"><i class="fas fa-building-circle-check"></i>Verified Business Listings</a>
+<a href="testimonial.html"><i class="fas fa-chart-line"></i>Case Studies</a>
+<a href="consult.html"><i class="fas fa-headset"></i>Consultation</a>
+<a href="profile.html"><i class="fas fa-building"></i>Company Profile</a>
 </nav>
 
 <div class="hamburger"
@@ -1143,947 +917,902 @@ outline:2px solid #00c8d7;
      aria-controls="drawer"
      role="button"
      tabindex="0">
-  <i class="fas fa-bars"></i>
+<i class="fas fa-bars"></i>
 </div>
 
-<!-- ================================
-     HERO (3 IMAGES, EVERY 5 SECONDS)
-================================ -->
+<!-- HERO -->
 <section class="banner" aria-label="Featured Hero Banner">
-  <div class="banner-slides" id="bannerSlides">
-    <div class="banner-slide active" style="background-image:url('software.jpg');"></div>
-    <div class="banner-slide" style="background-image:url('design.jpg');"></div>
-    <div class="banner-slide" style="background-image:url('consult.jpg');"></div>
-  </div>
-  <div class="banner-content">
-    <h1>
-      BlackLogic
-      <span>Infrastructure Solutions</span>
-    </h1>
-    <p>
-      BlackLogic Technologies is a South African digital infrastructure
-      engineering company based in Middelburg, Mpumalanga. Through four
-      specialised divisions, we deliver business consultation, visual design,
-      media production and digital systems engineering for organisations
-      across South Africa and Africa.
-    </p>
-    <div class="banner-dots" role="tablist" aria-label="Banner slide selector">
-      <button type="button" class="banner-dot active" data-slide="0" aria-label="Banner image 1"></button>
-      <button type="button" class="banner-dot" data-slide="1" aria-label="Banner image 2"></button>
-      <button type="button" class="banner-dot" data-slide="2" aria-label="Banner image 3"></button>
-    </div>
-  </div>
+<div class="banner-slides" id="bannerSlides">
+<div class="banner-slide active" style="background-image:url('software.jpg');"></div>
+<div class="banner-slide" style="background-image:url('design.jpg');"></div>
+<div class="banner-slide" style="background-image:url('consult.jpg');"></div>
+</div>
+
+<div class="banner-content">
+<h1>
+BlackLogic
+<span class="typewriter" id="typewriterWord">ENGINEERING</span><span class="typewriter-cursor" aria-hidden="true">|</span>
+</h1>
+<p>
+BlackLogic Technologies is a South African digital infrastructure
+engineering company based in Middelburg, Mpumalanga. Through four
+specialised divisions, we deliver business consultation, visual design,
+media production and digital systems engineering for organisations
+across South Africa and Africa.
+</p>
+<div class="banner-dots" role="tablist" aria-label="Banner slide selector">
+<button type="button" class="banner-dot active" data-slide="0" aria-label="Banner image 1"></button>
+<button type="button" class="banner-dot" data-slide="1" aria-label="Banner image 2"></button>
+<button type="button" class="banner-dot" data-slide="2" aria-label="Banner image 3"></button>
+</div>
+</div>
 </section>
 
-<!-- ================================
-     SOLUTIONS
-================================ -->
+<!-- SOLUTIONS -->
 <section class="portal-section">
-  <h2>
-    BlackLogic Technologies
-  </h2>
-  <p class="portal-subtitle">
-    Four specialised divisions. One technology ecosystem.
-    Evidence-led solutions built around the real requirements of
-    organisations and businesses.
-  </p>
+<h2>BlackLogic Technologies</h2>
+<p class="portal-subtitle">
+Four specialised divisions. One technology ecosystem.
+Evidence-led solutions built around the real requirements of
+organisations and businesses.
+</p>
 
-  <!-- =================================
-       01 — BLACKLOGIC DESIGN
-  ================================= -->
-  <section class="division" id="design">
-    <div class="division-header">
-      <span class="division-number">
-        01 — BlackLogic Design
-      </span>
-      <h3 class="division-title">
-        Branding &amp; <span>Creative Design</span>
-      </h3>
-      <p class="division-description">
-        BlackLogic Design develops professional branding and creative assets
-        for businesses and organisations. Its work includes visual identity,
-        company profiles, invoice templates, marketing materials, promotional
-        designs and other business communication assets.
-      </p>
-    </div>
+<!-- 01 DESIGN -->
+<section class="division" id="design">
+<div class="division-header">
+<span class="division-number">01 — BlackLogic Design</span>
+<h3 class="division-title">Branding &amp; <span>Creative Design</span></h3>
+<p class="division-description">
+BlackLogic Design develops professional branding and creative assets
+for businesses and organisations. Its work includes visual identity,
+company profiles, invoice templates, marketing materials, promotional
+designs and other business communication assets.
+</p>
+</div>
 
-    <h4 class="subsection-heading">
-      Design Branding <span>Gallery</span>
-    </h4>
+<h4 class="subsection-heading">Design Branding <span>Gallery</span></h4>
 
-    <!-- DYNAMIC COLLAGE GALLERY (PURE LOGOS ONLY) -->
-    <div class="logo-dynamic-gallery" id="logoGallery">
-      <!-- Row 1: Narrow Left + Wide Right -->
-      <div class="collage-row collage-row-top">
-        <div class="logo-tile tile-h-top" data-img="aziseza.jpg">
-          <img src="aziseza.jpg" alt="Brand logo" loading="lazy">
-        </div>
-        <div class="logo-tile tile-h-top" data-img="queenzelle.jpg">
-          <img src="queenzelle.jpg" alt="Brand logo" loading="lazy">
-        </div>
-      </div>
+<div class="logo-dynamic-gallery" id="logoGallery">
+<div class="collage-row collage-row-top">
+<div class="logo-tile tile-h-top" data-img="aziseza.jpg">
+<img src="aziseza.jpg" alt="Brand logo" loading="lazy">
+</div>
+<div class="logo-tile tile-h-top" data-img="queenzelle.jpg">
+<img src="queenzelle.jpg" alt="Brand logo" loading="lazy">
+</div>
+</div>
 
-      <!-- Row 2: Wide Left + Narrow Right -->
-      <div class="collage-row collage-row-mid">
-        <div class="logo-tile tile-h-mid" data-img="glam.png">
-          <img src="glam.png" alt="Brand logo" loading="lazy">
-        </div>
-        <div class="logo-tile tile-h-mid" data-img="moneybiz.jpg">
-          <img src="moneybiz.jpg" alt="Brand logo" loading="lazy">
-        </div>
-      </div>
+<div class="collage-row collage-row-mid">
+<div class="logo-tile tile-h-mid" data-img="glam.png">
+<img src="glam.png" alt="Brand logo" loading="lazy">
+</div>
+<div class="logo-tile tile-h-mid" data-img="moneybiz.jpg">
+<img src="moneybiz.jpg" alt="Brand logo" loading="lazy">
+</div>
+</div>
 
-      <!-- Row 3: Three Equal Columns -->
-      <div class="collage-row collage-row-bot">
-        <div class="logo-tile tile-h-bot" data-img="khaya.jpg">
-          <img src="khaya.jpg" alt="Brand logo" loading="lazy">
-        </div>
-        <div class="logo-tile tile-h-bot" data-img="day.jpg">
-          <img src="day.jpg" alt="Brand logo" loading="lazy">
-        </div>
-        <div class="logo-tile tile-h-bot" data-img="group.jpg">
-          <img src="group.jpg" alt="Brand logo" loading="lazy">
-        </div>
-      </div>
-    </div>
+<div class="collage-row collage-row-bot">
+<div class="logo-tile tile-h-bot" data-img="khaya.jpg">
+<img src="khaya.jpg" alt="Brand logo" loading="lazy">
+</div>
+<div class="logo-tile tile-h-bot" data-img="day.jpg">
+<img src="day.jpg" alt="Brand logo" loading="lazy">
+</div>
+<div class="logo-tile tile-h-bot" data-img="group.jpg">
+<img src="group.jpg" alt="Brand logo" loading="lazy">
+</div>
+</div>
+</div>
 
-    <h4 class="subsection-heading">
-      Design <span>Services</span>
-    </h4>
-    <div class="consultation-highlights">
-      <div class="highlight-card">
-        <i class="fas fa-pen-nib"></i>
-        <h4>Logo Design and Branding</h4>
-        <p>
-          Distinctive brand marks, visual identity systems and brand guidelines tailored for modern organisations.
-        </p>
-      </div>
-      <div class="highlight-card">
-        <i class="fas fa-bullhorn"></i>
-        <h4>Advertisement / Ads Banner &amp; Flyer Poster Design</h4>
-        <p>
-          High-impact digital ad banners, promotional flyers and campaign posters for print and social distribution.
-        </p>
-      </div>
-      <div class="highlight-card">
-        <i class="fas fa-id-card"></i>
-        <h4>Business Card Design</h4>
-        <p>
-          Executive and corporate business card layouts engineered for clear contact hierarchy and print precision.
-        </p>
-      </div>
-      <div class="highlight-card">
-        <i class="fas fa-briefcase"></i>
-        <h4>Corporate Company Design</h4>
-        <p>
-          Company profiles, invoice templates, proposals and corporate communication assets built for credibility.
-        </p>
-      </div>
-    </div>
-<h4 class="subsection-heading">
-  Client <span>Design Engagements</span>
-</h4>
+<h4 class="subsection-heading">Design <span>Services</span></h4>
+<div class="consultation-highlights">
+<div class="highlight-card">
+<i class="fas fa-pen-nib"></i>
+<h4>Logo Design and Branding</h4>
+<p>Distinctive brand marks, visual identity systems and brand guidelines tailored for modern organisations.</p>
+</div>
+<div class="highlight-card">
+<i class="fas fa-bullhorn"></i>
+<h4>Advertisement / Ads Banner &amp; Flyer Poster Design</h4>
+<p>High-impact digital ad banners, promotional flyers and campaign posters for print and social distribution.</p>
+</div>
+<div class="highlight-card">
+<i class="fas fa-id-card"></i>
+<h4>Business Card Design</h4>
+<p>Executive and corporate business card layouts engineered for clear contact hierarchy and print precision.</p>
+</div>
+<div class="highlight-card">
+<i class="fas fa-briefcase"></i>
+<h4>Corporate Company Design</h4>
+<p>Company profiles, invoice templates, proposals and corporate communication assets built for credibility.</p>
+</div>
+</div>
+
+<h4 class="subsection-heading">Client <span>Design Engagements</span></h4>
+
+<div class="client-counter" aria-label="Six companies served">
+<div class="client-counter-number" id="clientCount">6</div>
+<div class="client-counter-label">
+<strong>Companies Served</strong><br>
+Design and branding engagements
+</div>
+</div>
+
+<div class="client-name-list">
+<span class="client-name">Lass Skin Care Distributor</span>
+<span class="client-name">Aziseza Group</span>
+<span class="client-name">Khaya Group</span>
+<span class="client-name">Queenzelle Group</span>
+<span class="client-name">Glam Bulk</span>
+<span class="client-name">Luxury Group</span>
+</div>
+
 <div class="design-slider">
-  <div class="design-track">
-    <!-- ORIGINAL SET -->
-    <div class="design-slide">
-      <img src="aziseza.jpg" alt="Aziseza Group business branding" loading="lazy">
-      <div class="design-label">AZISEZA GROUP — Branding</div>
-    </div>
-    <div class="design-slide">
-      <img src="invoice.jpg" alt="Aziseza Group invoice template design" loading="lazy">
-      <div class="design-label">AZISEZA GROUP — Invoice Template</div>
-    </div>
-    <div class="design-slide">
-      <img src="profile.jpg" alt="Aziseza Group company profile design" loading="lazy">
-      <div class="design-label">AZISEZA GROUP — Company Profile</div>
-    </div>
-    <div class="design-slide">
-      <img src="khaya.jpg" alt="Khaya Group business branding" loading="lazy">
-      <div class="design-label">KHAYA GROUP — Branding</div>
-    </div>
-    <div class="design-slide">
-      <img src="group.jpg" alt="Luxury Group branding" loading="lazy">
-      <div class="design-label">LUXURY GROUP — Branding</div>
-    </div>
-    <div class="design-slide">
-      <img src="laas.jpg" alt="Lass Skin Care Distributor flyer design" loading="lazy">
-      <div class="design-label">LASS SKIN CARE — Flyer Design</div>
-    </div>
-    <div class="design-slide">
-      <img src="glam.png" alt="Glam Bulk logo design and branding" loading="lazy">
-      <div class="design-label">GLAM BULK — Logo Design &amp; Branding</div>
-    </div>
-    <div class="design-slide">
-      <img src="queenzelle.jpg" alt="Queenzelle Group branding" loading="lazy">
-      <div class="design-label">QUEENZELLE GROUP — Branding</div>
-    </div>
-
-    <!-- EXACT DUPLICATED SET FOR SEAMLESS -50% LOOP -->
-    <div class="design-slide" aria-hidden="true">
-      <img src="aziseza.jpg" alt="" loading="lazy">
-      <div class="design-label">AZISEZA GROUP — Branding</div>
-    </div>
-    <div class="design-slide" aria-hidden="true">
-      <img src="invoice.jpg" alt="" loading="lazy">
-      <div class="design-label">AZISEZA GROUP — Invoice Template</div>
-    </div>
-    <div class="design-slide" aria-hidden="true">
-      <img src="profile.jpg" alt="" loading="lazy">
-      <div class="design-label">AZISEZA GROUP — Company Profile</div>
-    </div>
-    <div class="design-slide" aria-hidden="true">
-      <img src="khaya.jpg" alt="" loading="lazy">
-      <div class="design-label">KHAYA GROUP — Branding</div>
-    </div>
-    <div class="design-slide" aria-hidden="true">
-      <img src="group.jpg" alt="" loading="lazy">
-      <div class="design-label">LUXURY GROUP — Branding</div>
-    </div>
-    <div class="design-slide" aria-hidden="true">
-      <img src="laas.jpg" alt="" loading="lazy">
-      <div class="design-label">LASS SKIN CARE — Flyer Design</div>
-    </div>
-    <div class="design-slide" aria-hidden="true">
-      <img src="glam.png" alt="" loading="lazy">
-      <div class="design-label">GLAM BULK — Logo Design &amp; Branding</div>
-    </div>
-    <div class="design-slide" aria-hidden="true">
-      <img src="queenzelle.jpg" alt="" loading="lazy">
-      <div class="design-label">QUEENZELLE GROUP — Branding</div>
-    </div>
-  </div>
+<div class="design-track">
+<div class="design-slide">
+<img src="aziseza.jpg" alt="Aziseza Group business branding" loading="lazy">
+<div class="design-label">AZISEZA GROUP — Branding</div>
+</div>
+<div class="design-slide">
+<img src="invoice.jpg" alt="Aziseza Group invoice template design" loading="lazy">
+<div class="design-label">AZISEZA GROUP — Invoice Template</div>
+</div>
+<div class="design-slide">
+<img src="profile.jpg" alt="Aziseza Group company profile design" loading="lazy">
+<div class="design-label">AZISEZA GROUP — Company Profile</div>
+</div>
+<div class="design-slide">
+<img src="khaya.jpg" alt="Khaya Group business branding" loading="lazy">
+<div class="design-label">KHAYA GROUP — Branding</div>
+</div>
+<div class="design-slide">
+<img src="group.jpg" alt="Luxury Group branding" loading="lazy">
+<div class="design-label">LUXURY GROUP — Branding</div>
+</div>
+<div class="design-slide">
+<img src="laas.jpg" alt="Lass Skin Care Distributor flyer design" loading="lazy">
+<div class="design-label">LASS SKIN CARE — Flyer Design</div>
+</div>
+<div class="design-slide">
+<img src="glam.png" alt="Glam Bulk logo design and branding" loading="lazy">
+<div class="design-label">GLAM BULK — Logo Design &amp; Branding</div>
+</div>
+<div class="design-slide">
+<img src="queenzelle.jpg" alt="Queenzelle Group branding" loading="lazy">
+<div class="design-label">QUEENZELLE GROUP — Branding</div>
 </div>
 
- 
+<div class="design-slide" aria-hidden="true">
+<img src="aziseza.jpg" alt="" loading="lazy">
+<div class="design-label">AZISEZA GROUP — Branding</div>
+</div>
+<div class="design-slide" aria-hidden="true">
+<img src="invoice.jpg" alt="" loading="lazy">
+<div class="design-label">AZISEZA GROUP — Invoice Template</div>
+</div>
+<div class="design-slide" aria-hidden="true">
+<img src="profile.jpg" alt="" loading="lazy">
+<div class="design-label">AZISEZA GROUP — Company Profile</div>
+</div>
+<div class="design-slide" aria-hidden="true">
+<img src="khaya.jpg" alt="" loading="lazy">
+<div class="design-label">KHAYA GROUP — Branding</div>
+</div>
+<div class="design-slide" aria-hidden="true">
+<img src="group.jpg" alt="" loading="lazy">
+<div class="design-label">LUXURY GROUP — Branding</div>
+</div>
+<div class="design-slide" aria-hidden="true">
+<img src="laas.jpg" alt="" loading="lazy">
+<div class="design-label">LASS SKIN CARE — Flyer Design</div>
+</div>
+<div class="design-slide" aria-hidden="true">
+<img src="glam.png" alt="" loading="lazy">
+<div class="design-label">GLAM BULK — Logo Design &amp; Branding</div>
+</div>
+<div class="design-slide" aria-hidden="true">
+<img src="queenzelle.jpg" alt="" loading="lazy">
+<div class="design-label">QUEENZELLE GROUP — Branding</div>
+</div>
+</div>
+</div>
 
-    <div class="design-description">
-      The design portfolio represents actual creative delivery,
-      including business branding, visual identity, professional
-      business documentation and marketing communication materials.
-    </div>
+<div class="design-description">
+The design portfolio represents actual creative delivery,
+including business branding, visual identity, professional
+business documentation and marketing communication materials.
+</div>
 
-    <div class="consulting-grid" style="margin-top:25px;">
-      <article class="consulting-card">
-        <div class="consulting-content">
-          <h3>Lass Skin Care Distributor</h3>
-          <p>Flyer design and printing.</p>
-        </div>
-      </article>
-      <article class="consulting-card">
-        <div class="consulting-content">
-          <h3>Khaya Group (Pty) Ltd</h3>
-          <p>Business Branding</p>
-        </div>
-      </article>
-      <article class="consulting-card">
-        <div class="consulting-content">
-          <h3>Aziseza Group (Pty) Ltd</h3>
-          <p>Business branding, company profile and invoice template design.</p>
-        </div>
-      </article>
-      <article class="consulting-card">
-        <div class="consulting-content">
-          <h3>Luxury Group</h3>
-          <p>Business branding and Marketing assets.</p>
-        </div>
-      </article>
-    </div>
-
-    <div class="division-cta">
-      <p>Need Business Branding or Creative Assets?</p>
-      <a href="consult.html">
-        Consult BlackLogic Design
-        <i class="fas fa-arrow-right"></i>
-      </a>
-    </div>
-  </section>
-
-  <!-- =================================
-       02 — BLACKLOGIC ENGINEERING
-  ================================= -->
-  <section class="division" id="engineering">
-    <div class="division-header">
-      <span class="division-number">
-        02 — BlackLogic Engineering
-      </span>
-      <h3 class="division-title">
-        Digital Infrastructure <span>Engineering</span>
-      </h3>
-      <p class="division-description">
-        BlackLogic Engineering designs and develops digital infrastructure,
-        software systems, AI-enabled platforms, cloud-backed applications
-        and operational technology for real-world organisations and
-        business environments.
-      </p>
-    </div>
-
-    <!-- 2026/2027 PORTFOLIO -->
-    <h4 class="subsection-heading">
-      2026/2027 Digital Infrastructure <span>Engineering Portfolio</span>
-    </h4>
-    <div class="portal-grid">
-      <!-- 1. MONEYBIZ -->
-      <article class="portal-card">
-        <div class="card-image-wrapper">
-          <img src="moneybiz.jpg"
-               alt="MoneyBiz Financial Intelligence and POS Digital Infrastructure"
-               class="card-image"
-               loading="lazy">
-          <div class="card-overlay"></div>
-          <div class="status">2026/2027 PORTFOLIO</div>
-        </div>
-        <div class="card-content">
-          <div class="portal-title">
-            1. MoneyBiz — Financial Intelligence &amp; POS Digital Infrastructure
-          </div>
-          <div class="portal-desc">
-            Financial intelligence and point-of-sale digital infrastructure engineered for structured transaction tracking, operational visibility and commercial workflows.
-          </div>
-          <a href="https://moneybizfintech.netlify.app/"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="solution-btn"
-             aria-label="Visit MoneyBiz Fintech">
-            Visit MoneyBiz
-            <i class="fas fa-external-link-alt"></i>
-          </a>
-        </div>
-      </article>
-
-      <!-- 2. LUXURY GROUP -->
-      <article class="portal-card">
-        <div class="card-image-wrapper">
-          <img src="group.jpg"
-               alt="Luxury Group Digital Marketplace Ecommerce Infrastructure"
-               class="card-image"
-               loading="lazy">
-          <div class="card-overlay"></div>
-          <div class="status">2026/2027 PORTFOLIO</div>
-        </div>
-        <div class="card-content">
-          <div class="portal-title">
-            2. Luxury Group — Digital Marketplace Ecommerce Infrastructure
-          </div>
-          <div class="portal-desc">
-            Digital marketplace and e-commerce infrastructure supporting product presentation, customer ordering, database operations, Stock ID generation and administrative workflows.
-          </div>
-          <a href="https://luxurygroup.netlify.app/"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="solution-btn"
-             aria-label="Visit Luxury Group Marketplace">
-            Visit Luxury Group
-            <i class="fas fa-external-link-alt"></i>
-          </a>
-        </div>
-      </article>
-
-      <!-- 3. BLACK EMPOWERMENT ONLINE APPLICATION -->
-      <article class="portal-card">
-        <div class="card-image-wrapper">
-          <img src="black.jpg"
-               alt="Black Empowerment Online Application"
-               class="card-image"
-               loading="lazy">
-          <div class="card-overlay"></div>
-          <div class="status">LIVE PLATFORM</div>
-        </div>
-        <div class="card-content">
-          <div class="portal-title">
-            3. Black Empowerment Online Application
-          </div>
-          <div class="portal-desc">
-            A digital education and student access platform connecting students with university and TVET information, study choices, application assistance, processing workflows and application tracking.
-          </div>
-          <a href="https://blackempower.netlify.app/"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="solution-btn"
-             aria-label="Visit Black Empowerment Online Application">
-            Visit Portal
-            <i class="fas fa-external-link-alt"></i>
-          </a>
-        </div>
-      </article>
-
-      <!-- 4. AFRICA INSTITUTION OF TECHNOLOGY -->
-      <article class="portal-card">
-        <div class="card-image-wrapper">
-          <img src="bash.jpg"
-               alt="Africa Institution of Technology Educational Infrastructure"
-               class="card-image"
-               loading="lazy">
-          <div class="card-overlay"></div>
-          <div class="status">EDUCATIONAL INFRASTRUCTURE</div>
-        </div>
-        <div class="card-content">
-          <div class="portal-title">
-            4. Africa Institution of Technology Educational Infrastructure
-          </div>
-          <div class="portal-desc">
-            Digital educational infrastructure supporting AIT learning initiatives, student access, structured programmes and technology-focused development.
-          </div>
-          <a href="https://africainstitutionoftech.netlify.app/"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="solution-btn"
-             aria-label="Visit Africa Institution of Technology">
-            Visit AIT Platform
-            <i class="fas fa-external-link-alt"></i>
-          </a>
-        </div>
-      </article>
-
-      <!-- 5. BLACKLOGIC CENTRAL INTELLIGENCE & FINANCIAL INTELLIGENCE -->
-      <article class="portal-card">
-        <div class="card-image-wrapper">
-          <img src="logic.png"
-               alt="BlackLogic Central Intelligence and Financial Intelligence Internal Systems"
-               class="card-image"
-               loading="lazy">
-          <div class="card-overlay"></div>
-          <div class="status">INTERNAL SYSTEMS</div>
-        </div>
-        <div class="card-content">
-          <div class="portal-title">
-            5. BlackLogic Central Intelligence &amp; Financial Intelligence
-          </div>
-          <div class="portal-desc">
-            Internal operational and financial intelligence systems supporting structured records, ledger reconciliation, telemetry workflows and enterprise oversight across BlackLogic environments.
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <!-- PARTNERSHIP SYSTEMS -->
-    <h4 class="subsection-heading">
-      Partnership <span>Systems</span>
-    </h4>
-    <p class="division-description" style="margin-bottom:25px;">
-      Digital systems and business infrastructure engineered for
-      partner organisations through BlackLogic Engineering.
-    </p>
-    <div class="portal-grid">
-      <!-- BONVINCO TACTICAL RESPONSE -->
-      <article class="portal-card">
-        <div class="card-image-wrapper">
-          <img src="bonvinco.jpg"
-               alt="Bonvinco Tactical Response digital infrastructure"
-               class="card-image"
-               loading="lazy">
-          <div class="card-overlay"></div>
-          <div class="status">GEN 3.5 • LAUNCHED</div>
-        </div>
-        <div class="card-content">
-          <div class="portal-title">
-            Bonvinco Tactical Response
-          </div>
-          <div class="portal-desc">
-            A digital transformation ecosystem engineered for a security
-            operations environment, combining modern web infrastructure,
-            operational technology, UX engineering, performance optimisation,
-            SEO and digital standardisation.
-          </div>
-          <a href="https://bonvinco.com"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="solution-btn"
-             aria-label="Visit Bonvinco Tactical Response">
-            Visit Platform
-            <i class="fas fa-external-link-alt"></i>
-          </a>
-        </div>
-      </article>
-
-      <!-- BOVINCO HOLDINGS -->
-      <article class="portal-card">
-        <div class="card-image-wrapper">
-          <img src="bovinco.jpg"
-               alt="Bovinco Holdings digital ecosystem"
-               class="card-image"
-               loading="lazy">
-          <div class="card-overlay"></div>
-          <div class="status">GEN 3.5 • LAUNCHED</div>
-        </div>
-        <div class="card-content">
-          <div class="portal-title">
-            Bovinco Holdings
-          </div>
-          <div class="portal-desc">
-            A corporate digital ecosystem engineered to strengthen
-            Bovinco Holdings' online presence through modern UX/UI,
-            structured information architecture, responsive engineering,
-            SEO and digital transformation.
-          </div>
-          <a href="https://bovincoholdings.com"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="solution-btn"
-             aria-label="Visit Bovinco Holdings">
-            Visit Platform
-            <i class="fas fa-external-link-alt"></i>
-          </a>
-        </div>
-      </article>
-    </div>
-
-    <div class="division-cta">
-      <p>Need Digital Infrastructure or Systems Engineering?</p>
-      <a href="consult.html">
-        Consult BlackLogic Engineering
-        <i class="fas fa-arrow-right"></i>
-      </a>
-    </div>
-  </section>
-
-  <!-- =================================
-       03 — BLACKLOGIC CONSULTATION
-  ================================= -->
-  <section class="division" id="consultation">
-    <div class="division-header">
-      <span class="division-number">
-        03 — BlackLogic Consultation
-      </span>
-      <h3 class="division-title">
-        Business <span>Consultation</span>
-      </h3>
-      <p class="division-description">
-        BlackLogic Consultation supports businesses with registration and
-        formalisation, procurement readiness, business documentation and
-        exploration of funding opportunities. The division helps organisations
-        establish the administrative foundation required to operate and
-        participate in business and procurement environments.
-      </p>
-    </div>
-
-    <div class="consultation-highlights">
-      <div class="highlight-card">
-        <i class="fas fa-building"></i>
-        <h4>Business Registration</h4>
-        <p>
-          CIPC, SARS, CSD and B-BBEE registration and business formalisation support.
-        </p>
-      </div>
-      <div class="highlight-card">
-        <i class="fas fa-file-signature"></i>
-        <h4>Business Documentation</h4>
-        <p>
-          Business profiles, compliance documentation and professional
-          administrative records.
-        </p>
-      </div>
-      <div class="highlight-card">
-        <i class="fas fa-handshake"></i>
-        <h4>Procurement Readiness</h4>
-        <p>
-          Supplier onboarding, procurement documentation and exploration
-          of RFQs, RFPs and state-owned enterprise tenders.
-        </p>
-      </div>
-      <div class="highlight-card">
-        <i class="fas fa-chart-line"></i>
-        <h4>Funding Opportunities</h4>
-        <p>
-          Exploration of funding opportunities and business development
-          programmes relevant to organisational growth.
-        </p>
-      </div>
-    </div>
-
-    <div class="consulting-grid">
-      <article class="consulting-card">
-        <img src="cipc.png"
-             alt="Business registration and formalisation documentation"
-             loading="lazy">
-        <div class="consulting-content">
-          <h3>BlackLogic Procurement Readiness</h3>
-          <p>
-            BlackLogic Technologies has developed its own procurement readiness
-            through supplier registrations, business documentation and communication
-            with more than 135 companies across different industries in South Africa.
-            The company has explored RFQs, RFPs and state-owned enterprise tenders.
-          </p>
-          <div class="compliance-strip">
-            <span class="compliance-badge"><img src="cipc.png" alt="CIPC logo" loading="lazy"> CIPC</span>
-            <span class="compliance-badge">B-BBEE</span>
-            <span class="compliance-badge">SARS</span>
-            <span class="compliance-badge">CSD</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="consulting-card">
-        <img src="khaya.jpg"
-             alt="Khaya Group (Pty) Ltd logo and formalisation"
-             loading="lazy">
-        <div class="consulting-content">
-          <h3>KHAYA GROUP (PTY) LTD</h3>
-          <p>
-            A completed business registration and formalisation engagement
-            covering CIPC, SARS and B-BBEE (with CSD readiness), with the resulting company
-            documentation handed over to the client.
-          </p>
-          <div class="compliance-strip">
-            <span class="compliance-badge"><img src="khaya.jpg" alt="Khaya Group logo" loading="lazy"> Khaya Group</span>
-            <span class="compliance-badge"><img src="cipc.png" alt="CIPC logo" loading="lazy"> CIPC</span>
-            <span class="compliance-badge">B-BBEE</span>
-            <span class="compliance-badge">SARS</span>
-            <span class="compliance-badge">CSD</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="consulting-card">
-        <img src="queenzelle.jpg"
-             alt="Queenzelle Group (Pty) Ltd logo and registration"
-             loading="lazy">
-        <div class="consulting-content">
-          <h3>QUEENZELLE GROUP (PTY) LTD</h3>
-          <p>
-            A business registration engagement involving CIPC, SARS,
-            B-BBEE and CSD registration assistance.
-          </p>
-          <div class="compliance-strip">
-            <span class="compliance-badge"><img src="queenzelle.jpg" alt="Queenzelle Group logo" loading="lazy"> Queenzelle Group</span>
-            <span class="compliance-badge"><img src="cipc.png" alt="CIPC logo" loading="lazy"> CIPC</span>
-            <span class="compliance-badge">B-BBEE</span>
-            <span class="compliance-badge">SARS</span>
-            <span class="compliance-badge">CSD</span>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <div class="division-cta">
-      <p>Need Business Registration, Procurement or Documentation Support?</p>
-      <a href="consult.html">
-        Consult BlackLogic Consultation
-        <i class="fas fa-arrow-right"></i>
-      </a>
-      <a href="verified.html" class="secondary-link">
-        <i class="fas fa-building-circle-check"></i>
-        BlackLogic Business Verified Listings
-      </a>
-    </div>
-  </section>
-
-  <!-- =================================
-       04 — BLACKLOGIC MEDIA
-  ================================= -->
-  <section class="division" id="media">
-    <div class="division-header">
-      <span class="division-number">
-        04 — BlackLogic Media
-      </span>
-      <h3 class="division-title">
-        Media Production &amp; <span>Digital Presence</span>
-      </h3>
-      <p class="division-description">
-        BlackLogic Media delivers filming, video editing, post-production,
-        AI-enhanced visuals, advertisement video production, content generation
-        and social media management. The division supports organisations in
-        building and maintaining a consistent digital presence.
-      </p>
-    </div>
-
-    <div class="consultation-highlights">
-      <div class="highlight-card">
-        <i class="fas fa-video"></i>
-        <h4>Filming &amp; Production</h4>
-        <p>
-          Video filming, production and visual content creation.
-        </p>
-      </div>
-      <div class="highlight-card">
-        <i class="fas fa-film"></i>
-        <h4>Editing &amp; Post-Production</h4>
-        <p>
-          Video editing, content refinement and publishing preparation.
-        </p>
-      </div>
-      <div class="highlight-card">
-        <i class="fas fa-wand-magic-sparkles"></i>
-        <h4>AI-Enhanced Visuals</h4>
-        <p>
-          AI-assisted visual content and advertisement production.
-        </p>
-      </div>
-      <div class="highlight-card">
-        <i class="fas fa-share-nodes"></i>
-        <h4>Social Media Management</h4>
-        <p>
-          Content planning, generation, posting and digital account management.
-        </p>
-      </div>
-    </div>
-
-    <h4 class="subsection-heading">
-      Digital Platforms <span>Managed</span>
-    </h4>
-    <div class="platform-list">
-      <div class="platform-item">
-        <i class="fab fa-whatsapp"></i>
-        WhatsApp Business
-      </div>
-      <div class="platform-item">
-        <i class="fab fa-google"></i>
-        Google
-      </div>
-      <div class="platform-item">
-        <i class="fab fa-facebook"></i>
-        Facebook
-      </div>
-      <div class="platform-item">
-        <i class="fab fa-instagram"></i>
-        Instagram
-      </div>
-      <div class="platform-item">
-        <i class="fab fa-tiktok"></i>
-        TikTok
-      </div>
-    </div>
-
-    <h4 class="subsection-heading">
-      Media Production &amp; <span>Partnerships</span>
-    </h4>
-    <div class="portal-grid">
-      <article class="portal-card">
-        <div class="card-image-wrapper">
-          <img src="bonvinco.jpg"
-               alt="Bonvinco Tactical Response media and digital presence"
-               class="card-image"
-               loading="lazy">
-          <div class="card-overlay"></div>
-        </div>
-        <div class="card-content">
-          <div class="portal-title">
-            Bonvinco Tactical Response
-          </div>
-          <div class="portal-desc">
-            Daily content generation, advertisement content, posting
-            and social media management.
-          </div>
-        </div>
-      </article>
-
-      <article class="portal-card">
-        <div class="card-image-wrapper">
-          <img src="bovinco.jpg"
-               alt="Bovinco Holdings media and digital presence"
-               class="card-image"
-               loading="lazy">
-          <div class="card-overlay"></div>
-        </div>
-        <div class="card-content">
-          <div class="portal-title">
-            Bovinco Holdings
-          </div>
-          <div class="portal-desc">
-            Daily content generation, promotional content, posting
-            and social media management.
-          </div>
-        </div>
-      </article>
-
-      <article class="portal-card">
-        <div class="card-image-wrapper">
-          <img src="group.jpg"
-               alt="Luxury Group media and digital presence"
-               class="card-image"
-               loading="lazy">
-          <div class="card-overlay"></div>
-        </div>
-        <div class="card-content">
-          <div class="portal-title">
-            Luxury Group
-          </div>
-          <div class="portal-desc">
-            Promotional content generation, product marketing visuals,
-            posting and social media management.
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <div class="division-cta">
-      <p>Need Media Production or Social Media Management?</p>
-      <a href="consult.html">
-        Consult BlackLogic Media
-        <i class="fas fa-arrow-right"></i>
-      </a>
-    </div>
-  </section>
-
-  <!-- ================================
-       FINAL CTA
-  ================================ -->
-  <div class="cta">
-    <p>
-      Have a business, creative, media or technology requirement?
-    </p>
-    <a href="consult.html">
-      Contact BlackLogic Technologies
-    </a>
-  </div>
+<div class="consulting-grid" style="margin-top:25px;">
+<article class="consulting-card">
+<div class="consulting-content">
+<h3>Lass Skin Care Distributor</h3>
+<p>Flyer design and printing.</p>
+</div>
+</article>
+<article class="consulting-card">
+<div class="consulting-content">
+<h3>Khaya Group (Pty) Ltd</h3>
+<p>Business Branding</p>
+</div>
+</article>
+<article class="consulting-card">
+<div class="consulting-content">
+<h3>Aziseza Group (Pty) Ltd</h3>
+<p>Business branding, company profile and invoice template design.</p>
+</div>
+</article>
+<article class="consulting-card">
+<div class="consulting-content">
+<h3>Luxury Group</h3>
+<p>Business branding and Marketing assets.</p>
+</div>
+</article>
+</div>
 </section>
 
-<!-- ================================
-     BUSINESS VERIFIED LISTINGS & BLACKLOGIC BUSINESS NETWORK
-================================ -->
+<!-- 02 ENGINEERING -->
+<section class="division" id="engineering">
+<div class="division-header">
+<span class="division-number">02 — BlackLogic Engineering</span>
+<h3 class="division-title">Digital Infrastructure <span>Engineering</span></h3>
+<p class="division-description">
+BlackLogic Engineering designs and develops digital infrastructure,
+software systems, AI-enabled platforms, cloud-backed applications
+and operational technology for real-world organisations and
+business environments.
+</p>
+</div>
+
+<!-- BUSINESS AND COMMERCIAL INFRASTRUCTURE -->
+<h4 class="subsection-heading">1. Business &amp; <span>Commercial Infrastructure</span></h4>
+<p class="portfolio-intro">
+Digital products and commercial platforms engineered to support business operations,
+financial intelligence, online commerce and digital marketplace activity.
+</p>
+
+<div class="portal-grid">
+
+<!-- DIGITAL MALL -->
+<article class="portal-card">
+<div class="card-image-wrapper">
+<img src="digital1.jpg"
+     alt="Digital Mall online commerce platform"
+     class="card-image"
+     loading="lazy">
+<div class="card-overlay"></div>
+<div class="status">2026/2027 PORTFOLIO</div>
+</div>
+<div class="card-content">
+<div class="portal-title">1. Digital Mall</div>
+<div class="portal-desc">
+A digital commerce platform designed to bring products, businesses and customers
+together through an accessible online shopping experience.
+</div>
+<a href="https://digitalmallcommerce.netlify.app/"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="solution-btn"
+   aria-label="Visit Digital Mall">
+Visit Digital Mall
+<i class="fas fa-external-link-alt"></i>
+</a>
+</div>
+</article>
+
+<!-- MONEYBIZ -->
+<article class="portal-card">
+<div class="card-image-wrapper">
+<img src="moneybiz.jpg"
+     alt="MoneyBiz Financial Intelligence and POS Digital Infrastructure"
+     class="card-image"
+     loading="lazy">
+<div class="card-overlay"></div>
+<div class="status">2026/2027 PORTFOLIO</div>
+</div>
+<div class="card-content">
+<div class="portal-title">2. MoneyBiz — Financial Intelligence &amp; POS</div>
+<div class="portal-desc">
+Financial intelligence and point-of-sale digital infrastructure engineered
+for structured transaction tracking, operational visibility and commercial workflows.
+</div>
+<a href="https://moneybizfintech.netlify.app/"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="solution-btn"
+   aria-label="Visit MoneyBiz Fintech">
+Visit MoneyBiz
+<i class="fas fa-external-link-alt"></i>
+</a>
+</div>
+</article>
+
+<!-- LUXURY GROUP -->
+<article class="portal-card">
+<div class="card-image-wrapper">
+<img src="group.jpg"
+     alt="Luxury Group Digital Marketplace Ecommerce Infrastructure"
+     class="card-image"
+     loading="lazy">
+<div class="card-overlay"></div>
+<div class="status">2026/2027 PORTFOLIO</div>
+</div>
+<div class="card-content">
+<div class="portal-title">3. Luxury Group — E-commerce Infrastructure</div>
+<div class="portal-desc">
+Digital marketplace and e-commerce infrastructure supporting product presentation,
+customer ordering, database operations, Stock ID generation and administrative workflows.
+</div>
+<a href="https://luxurygroup.netlify.app/"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="solution-btn"
+   aria-label="Visit Luxury Group Marketplace">
+Visit Luxury Group
+<i class="fas fa-external-link-alt"></i>
+</a>
+</div>
+</article>
+</div>
+
+<!-- EDUCATIONAL INFRASTRUCTURE -->
+<h4 class="subsection-heading">2. <span>Educational Infrastructure</span></h4>
+<p class="portfolio-intro">
+Digital educational platforms supporting student access, learning initiatives,
+institutional information and application processes.
+</p>
+
+<div class="portal-grid">
+
+<!-- AFRICA INSTITUTION OF TECHNOLOGY -->
+<article class="portal-card">
+<div class="card-image-wrapper">
+<img src="bash.jpg"
+     alt="Africa Institution of Technology Educational Infrastructure"
+     class="card-image"
+     loading="lazy">
+<div class="card-overlay"></div>
+<div class="status">EDUCATIONAL INFRASTRUCTURE</div>
+</div>
+<div class="card-content">
+<div class="portal-title">1. Africa Institution of Technology</div>
+<div class="portal-desc">
+Digital educational infrastructure supporting AIT learning initiatives,
+student access, structured programmes and technology-focused development.
+</div>
+<a href="https://africainstitutionoftech.netlify.app/"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="solution-btn"
+   aria-label="Visit Africa Institution of Technology">
+Visit AIT Platform
+<i class="fas fa-external-link-alt"></i>
+</a>
+</div>
+</article>
+
+<!-- BLACK EMPOWERMENT -->
+<article class="portal-card">
+<div class="card-image-wrapper">
+<img src="black.jpg"
+     alt="Black Empowerment Online Application"
+     class="card-image"
+     loading="lazy">
+<div class="card-overlay"></div>
+<div class="status">LIVE PLATFORM</div>
+</div>
+<div class="card-content">
+<div class="portal-title">2. Black Empowerment Online Application</div>
+<div class="portal-desc">
+A digital education and student access platform connecting students with
+university and TVET information, study choices, application assistance,
+processing workflows and application tracking.
+</div>
+<a href="https://blackempower.netlify.app/"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="solution-btn"
+   aria-label="Visit Black Empowerment Online Application">
+Visit Portal
+<i class="fas fa-external-link-alt"></i>
+</a>
+</div>
+</article>
+</div>
+
+<!-- DIGITAL INFRASTRUCTURE -->
+<h4 class="subsection-heading">3. <span>Digital Infrastructure</span></h4>
+<p class="portfolio-intro">
+Enterprise systems, operational intelligence and digital transformation
+solutions developed for BlackLogic and partner organisations.
+</p>
+
+<div class="portal-grid">
+
+<!-- BLACKLOGIC CENTRAL INTELLIGENCE -->
+<article class="portal-card">
+<div class="card-image-wrapper">
+<img src="logic.png"
+     alt="BlackLogic Central Intelligence and Financial Intelligence Internal Systems"
+     class="card-image"
+     loading="lazy">
+<div class="card-overlay"></div>
+<div class="status">INTERNAL SYSTEMS</div>
+</div>
+<div class="card-content">
+<div class="portal-title">1. BlackLogic Central Intelligence &amp; Financial Intelligence</div>
+<div class="portal-desc">
+Internal operational and financial intelligence systems supporting structured
+records, ledger reconciliation, telemetry workflows and enterprise oversight
+across BlackLogic environments.
+</div>
+</div>
+</article>
+
+<!-- BONVINCO -->
+<article class="portal-card">
+<div class="card-image-wrapper">
+<img src="bonvinco.jpg"
+     alt="Bonvinco Tactical Response digital infrastructure"
+     class="card-image"
+     loading="lazy">
+<div class="card-overlay"></div>
+<div class="status">GEN 3.5 • LAUNCHED</div>
+</div>
+<div class="card-content">
+<div class="portal-title">2. Bonvinco Tactical Response</div>
+<div class="portal-desc">
+A digital transformation ecosystem engineered for a security operations
+environment, combining modern web infrastructure, operational technology,
+UX engineering, performance optimisation, SEO and digital standardisation.
+</div>
+<a href="https://bonvinco.com"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="solution-btn"
+   aria-label="Visit Bonvinco Tactical Response">
+Visit Platform
+<i class="fas fa-external-link-alt"></i>
+</a>
+</div>
+</article>
+
+<!-- BOVINCO -->
+<article class="portal-card">
+<div class="card-image-wrapper">
+<img src="bovinco.jpg"
+     alt="Bovinco Holdings digital ecosystem"
+     class="card-image"
+     loading="lazy">
+<div class="card-overlay"></div>
+<div class="status">GEN 3.5 • LAUNCHED</div>
+</div>
+<div class="card-content">
+<div class="portal-title">3. Bovinco Holdings</div>
+<div class="portal-desc">
+A corporate digital ecosystem engineered to strengthen Bovinco Holdings'
+online presence through modern UX/UI, structured information architecture,
+responsive engineering, SEO and digital transformation.
+</div>
+<a href="https://bovincoholdings.com"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="solution-btn"
+   aria-label="Visit Bovinco Holdings">
+Visit Platform
+<i class="fas fa-external-link-alt"></i>
+</a>
+</div>
+</article>
+</div>
+</section>
+
+<!-- 03 CONSULTATION -->
+<section class="division" id="consultation">
+<div class="division-header">
+<span class="division-number">03 — BlackLogic Consultation</span>
+<h3 class="division-title">Business <span>Consultation</span></h3>
+<p class="division-description">
+BlackLogic Consultation supports businesses with registration and
+formalisation, procurement readiness, business documentation and
+exploration of funding opportunities. The division helps organisations
+establish the administrative foundation required to operate and
+participate in business and procurement environments.
+</p>
+</div>
+
+<div class="consultation-highlights">
+<div class="highlight-card">
+<i class="fas fa-building"></i>
+<h4>Business Registration</h4>
+<p>CIPC, SARS, CSD and B-BBEE registration and business formalisation support.</p>
+</div>
+<div class="highlight-card">
+<i class="fas fa-file-signature"></i>
+<h4>Business Documentation</h4>
+<p>Business profiles, compliance documentation and professional administrative records.</p>
+</div>
+<div class="highlight-card">
+<i class="fas fa-handshake"></i>
+<h4>Procurement Readiness</h4>
+<p>Supplier onboarding, procurement documentation and exploration of RFQs, RFPs and state-owned enterprise tenders.</p>
+</div>
+<div class="highlight-card">
+<i class="fas fa-chart-line"></i>
+<h4>Funding Opportunities</h4>
+<p>Exploration of funding opportunities and business development programmes relevant to organisational growth.</p>
+</div>
+</div>
+
+<div class="consulting-grid">
+<article class="consulting-card">
+<img src="cipc.png" alt="Business registration and formalisation documentation" loading="lazy">
+<div class="consulting-content">
+<h3>BlackLogic Procurement Readiness</h3>
+<p>
+BlackLogic Technologies has developed its own procurement readiness
+through supplier registrations, business documentation and communication
+with more than 135 companies across different industries in South Africa.
+The company has explored RFQs, RFPs and state-owned enterprise tenders.
+</p>
+<div class="compliance-strip">
+<span class="compliance-badge"><img src="cipc.png" alt="CIPC logo" loading="lazy"> CIPC</span>
+<span class="compliance-badge">B-BBEE</span>
+<span class="compliance-badge">SARS</span>
+<span class="compliance-badge">CSD</span>
+</div>
+</div>
+</article>
+
+<article class="consulting-card">
+<img src="khaya.jpg" alt="Khaya Group (Pty) Ltd logo and formalisation" loading="lazy">
+<div class="consulting-content">
+<h3>KHAYA GROUP (PTY) LTD</h3>
+<p>
+A completed business registration and formalisation engagement
+covering CIPC, SARS and B-BBEE (with CSD readiness), with the resulting company
+documentation handed over to the client.
+</p>
+<div class="compliance-strip">
+<span class="compliance-badge"><img src="khaya.jpg" alt="Khaya Group logo" loading="lazy"> Khaya Group</span>
+<span class="compliance-badge"><img src="cipc.png" alt="CIPC logo" loading="lazy"> CIPC</span>
+<span class="compliance-badge">B-BBEE</span>
+<span class="compliance-badge">SARS</span>
+<span class="compliance-badge">CSD</span>
+</div>
+</div>
+</article>
+
+<article class="consulting-card">
+<img src="queenzelle.jpg" alt="Queenzelle Group (Pty) Ltd logo and registration" loading="lazy">
+<div class="consulting-content">
+<h3>QUEENZELLE GROUP (PTY) LTD</h3>
+<p>
+A business registration engagement involving CIPC, SARS,
+B-BBEE and CSD registration assistance.
+</p>
+<div class="compliance-strip">
+<span class="compliance-badge"><img src="queenzelle.jpg" alt="Queenzelle Group logo" loading="lazy"> Queenzelle Group</span>
+<span class="compliance-badge"><img src="cipc.png" alt="CIPC logo" loading="lazy"> CIPC</span>
+<span class="compliance-badge">B-BBEE</span>
+<span class="compliance-badge">SARS</span>
+<span class="compliance-badge">CSD</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+
+<!-- 04 MEDIA -->
+<section class="division" id="media">
+<div class="division-header">
+<span class="division-number">04 — BlackLogic Media</span>
+<h3 class="division-title">Media Production &amp; <span>Digital Presence</span></h3>
+<p class="division-description">
+BlackLogic Media delivers filming, video editing, post-production,
+AI-enhanced visuals, advertisement video production, content generation
+and social media management. The division supports organisations in
+building and maintaining a consistent digital presence.
+</p>
+</div>
+
+<div class="consultation-highlights">
+<div class="highlight-card">
+<i class="fas fa-video"></i>
+<h4>Filming &amp; Production</h4>
+<p>Video filming, production and visual content creation.</p>
+</div>
+<div class="highlight-card">
+<i class="fas fa-film"></i>
+<h4>Editing &amp; Post-Production</h4>
+<p>Video editing, content refinement and publishing preparation.</p>
+</div>
+<div class="highlight-card">
+<i class="fas fa-wand-magic-sparkles"></i>
+<h4>AI-Enhanced Visuals</h4>
+<p>AI-assisted visual content and advertisement production.</p>
+</div>
+<div class="highlight-card">
+<i class="fas fa-share-nodes"></i>
+<h4>Social Media Management</h4>
+<p>Content planning, generation, posting and digital account management.</p>
+</div>
+</div>
+
+<h4 class="subsection-heading">Digital Platforms <span>Managed</span></h4>
+<div class="platform-list">
+<div class="platform-item"><i class="fab fa-whatsapp"></i>WhatsApp Business</div>
+<div class="platform-item"><i class="fab fa-google"></i>Google</div>
+<div class="platform-item"><i class="fab fa-facebook"></i>Facebook</div>
+<div class="platform-item"><i class="fab fa-instagram"></i>Instagram</div>
+<div class="platform-item"><i class="fab fa-tiktok"></i>TikTok</div>
+</div>
+
+<h4 class="subsection-heading">Media Production &amp; <span>Partnerships</span></h4>
+<div class="portal-grid">
+<article class="portal-card">
+<div class="card-image-wrapper">
+<img src="bonvinco.jpg" alt="Bonvinco Tactical Response media and digital presence" class="card-image" loading="lazy">
+<div class="card-overlay"></div>
+</div>
+<div class="card-content">
+<div class="portal-title">Bonvinco Tactical Response</div>
+<div class="portal-desc">Daily content generation, advertisement content, posting and social media management.</div>
+</div>
+</article>
+
+<article class="portal-card">
+<div class="card-image-wrapper">
+<img src="bovinco.jpg" alt="Bovinco Holdings media and digital presence" class="card-image" loading="lazy">
+<div class="card-overlay"></div>
+</div>
+<div class="card-content">
+<div class="portal-title">Bovinco Holdings</div>
+<div class="portal-desc">Daily content generation, promotional content, posting and social media management.</div>
+</div>
+</article>
+
+<article class="portal-card">
+<div class="card-image-wrapper">
+<img src="group.jpg" alt="Luxury Group media and digital presence" class="card-image" loading="lazy">
+<div class="card-overlay"></div>
+</div>
+<div class="card-content">
+<div class="portal-title">Luxury Group</div>
+<div class="portal-desc">Promotional content generation, product marketing visuals, posting and social media management.</div>
+</div>
+</article>
+</div>
+</section>
+
+<!-- ONE CENTRAL CONSULTATION CTA -->
+<div class="cta">
+<p>Have a business, creative, media or technology requirement?</p>
+<a href="consult.html">Contact BlackLogic Technologies</a>
+</div>
+</section>
+
+<!-- BUSINESS VERIFIED LISTINGS AND BUSINESS NETWORK -->
 <section class="verified-network-section" id="verified-network">
-  <div class="verified-grid">
-    <!-- Card 1: Business Verified Listings -->
-    <article class="verified-feature-card">
-      <div class="verified-img-wrap">
-        <img src="supply.jpg" alt="BlackLogic Business Verified Listings directory" loading="lazy">
-        <div class="status">VERIFIED DIRECTORY</div>
-      </div>
-      <div class="verified-card-body">
-        <h3 class="portal-title" style="font-size:1.3rem;">Business Verified Listings</h3>
-        <p class="portal-desc">
-          Browse formally registered and verified businesses vetted through BlackLogic processes to support trusted supplier discovery, compliance visibility and credible commercial partnerships.
-        </p>
-        <a href="verified.html" class="solution-btn">
-          Open Verified Business Listings
-          <i class="fas fa-arrow-right"></i>
-        </a>
-      </div>
-    </article>
+<div class="verified-grid">
 
-    <!-- Card 2: BlackLogic Business Network -->
-    <article class="verified-feature-card">
-      <div class="verified-img-wrap">
-        <img src="network.jpg" alt="BlackLogic Business Network resources, procurement and funding opportunities" loading="lazy">
-        <div class="status">NETWORK ECOSYSTEM</div>
-      </div>
-      <div class="verified-card-body">
-        <h3 class="portal-title" style="font-size:1.3rem;">BlackLogic Business Network</h3>
-        <p class="portal-desc" style="margin-bottom:10px;">
-          The <strong>BlackLogic Business Network</strong> is the collaborative network where we share business development resources, procurement and funding opportunities, and verified sources—including official documents and direct links—to help businesses grow and compete effectively.
-        </p>
-        <div class="network-pillars">
-          <div class="network-pillar">
-            <strong>Business Development</strong>
-            <span>Practical growth tools, templates, compliance guides and business development resources.</span>
-          </div>
-          <div class="network-pillar">
-            <strong>Procurement &amp; Funding</strong>
-            <span>Timely procurement leads, tender/RFQ visibility and funding opportunity alerts.</span>
-          </div>
-          <div class="network-pillar">
-            <strong>Sources, Docs &amp; Links</strong>
-            <span>Curated reference sources, downloadable documents and direct resource links.</span>
-          </div>
-        </div>
-        <a href="portal.html" class="solution-btn">
-          Join Business Supplier Portal
-          <i class="fas fa-user-plus"></i>
-        </a>
-      </div>
-    </article>
-  </div>
+<article class="verified-feature-card">
+<div class="verified-img-wrap">
+<img src="supply.jpg" alt="BlackLogic Business Verified Listings directory" loading="lazy">
+<div class="status">VERIFIED DIRECTORY</div>
+</div>
+<div class="verified-card-body">
+<h3 class="portal-title" style="font-size:1.3rem;">Business Verified Listings</h3>
+<p class="portal-desc">
+Browse formally registered and verified businesses vetted through BlackLogic processes to support trusted supplier discovery, compliance visibility and credible commercial partnerships.
+</p>
+<a href="verified.html" class="solution-btn">
+Open Verified Business Listings
+<i class="fas fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+<article class="verified-feature-card">
+<div class="verified-img-wrap">
+<img src="network.jpg" alt="BlackLogic Business Network resources, procurement and funding opportunities" loading="lazy">
+<div class="status">NETWORK ECOSYSTEM</div>
+</div>
+<div class="verified-card-body">
+<h3 class="portal-title" style="font-size:1.3rem;">BlackLogic Business Network</h3>
+<p class="portal-desc" style="margin-bottom:10px;">
+The <strong>BlackLogic Business Network</strong> is the collaborative network where we share business development resources, procurement and funding opportunities, and verified sources—including official documents and direct links—to help businesses grow and compete effectively.
+</p>
+<div class="network-pillars">
+<div class="network-pillar">
+<strong>Business Development</strong>
+<span>Practical growth tools, templates, compliance guides and business development resources.</span>
+</div>
+<div class="network-pillar">
+<strong>Procurement &amp; Funding</strong>
+<span>Timely procurement leads, tender/RFQ visibility and funding opportunity alerts.</span>
+</div>
+<div class="network-pillar">
+<strong>Sources, Docs &amp; Links</strong>
+<span>Curated reference sources, downloadable documents and direct resource links.</span>
+</div>
+</div>
+<a href="portal.html" class="solution-btn">
+Join Business Supplier Portal
+<i class="fas fa-user-plus"></i>
+</a>
+</div>
+</article>
+
+</div>
 </section>
 
-<!-- ================================
-     LIGHTBOX MODAL FOR GALLERY
-================================ -->
+<!-- GALLERY LIGHTBOX -->
 <div class="gallery-modal" id="galleryModal" role="dialog" aria-modal="true" aria-label="Logo preview">
-  <div class="gallery-modal-box">
-    <button type="button" class="gallery-modal-close" id="galleryModalClose" aria-label="Close preview">
-      <i class="fas fa-times"></i>
-    </button>
-    <img id="galleryModalImg" src="" alt="Logo preview">
-  </div>
+<div class="gallery-modal-box">
+<button type="button" class="gallery-modal-close" id="galleryModalClose" aria-label="Close preview">
+<i class="fas fa-times"></i>
+</button>
+<img id="galleryModalImg" src="" alt="Logo preview">
+</div>
 </div>
 
-<!-- ================================
-     FOOTER
-================================ -->
-<div style="margin-top: 15px; text-align: center;">
-  <a href="admincloud.html" style="color: #333; font-size: 12px; text-decoration: none;" title="Admin Console">
-    <i class="fas fa-lock"></i> Central Intelligence Infrastructure
-  </a>
+<!-- FOOTER -->
+<div style="margin-top:15px;text-align:center;">
+<a href="admincloud.html" style="color:#333;font-size:12px;text-decoration:none;" title="Admin Console">
+<i class="fas fa-lock"></i> Central Intelligence Infrastructure
+</a>
 </div>
+
 <footer class="footer">
-  BlackLogic Technologies
-  <br> Consultation • Design • Media • Engineering
-  <br> Digital Infrastructure. Engineered for Impact.
+BlackLogic Technologies
+<br>Consultation • Design • Media • Engineering
+<br>Digital Infrastructure. Engineered for Impact.
 </footer>
 
 <script>
-const hamburger = document.getElementById('hamburger');
-const drawer = document.getElementById('drawer');
+/* DRAWER */
+const hamburger=document.getElementById('hamburger');
+const drawer=document.getElementById('drawer');
 
 function toggleDrawer(){
-  const isOpen = drawer.classList.toggle('drawer-open');
-  hamburger.setAttribute('aria-expanded', isOpen);
+const isOpen=drawer.classList.toggle('drawer-open');
+hamburger.setAttribute('aria-expanded',isOpen);
 }
 
-hamburger.addEventListener('click', toggleDrawer);
+hamburger.addEventListener('click',toggleDrawer);
 
-hamburger.addEventListener('keydown', (event) => {
-  if(event.key === 'Enter' || event.key === ' '){
-    event.preventDefault();
-    toggleDrawer();
-  }
+hamburger.addEventListener('keydown',(event)=>{
+if(event.key==='Enter'||event.key===' '){
+event.preventDefault();
+toggleDrawer();
+}
 });
 
-document.querySelectorAll('.side-drawer a').forEach(link => {
-  link.addEventListener('click', () => {
-    drawer.classList.remove('drawer-open');
-    hamburger.setAttribute('aria-expanded', 'false');
-  });
+document.querySelectorAll('.side-drawer a').forEach(link=>{
+link.addEventListener('click',()=>{
+drawer.classList.remove('drawer-open');
+hamburger.setAttribute('aria-expanded','false');
+});
 });
 
-/* 3-Image Banner Rotation Every 5 Seconds */
-const bannerSlides = Array.from(document.querySelectorAll('.banner-slide'));
-const bannerDots = Array.from(document.querySelectorAll('.banner-dot'));
-let currentBannerIndex = 0;
+/* HERO TYPEWRITER */
+const typewriterWord=document.getElementById('typewriterWord');
+const typewriterWords=[
+'ENGINEERING',
+'DESIGN',
+'MEDIA',
+'GROUP',
+'CONSULTATION'
+];
+
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if(reducedMotion){
+typewriterWord.textContent='ENGINEERING';
+}else{
+let wordIndex=0;
+let characterIndex=typewriterWords[0].length;
+let deleting=true;
+
+function runTypewriter(){
+const currentWord=typewriterWords[wordIndex];
+
+if(deleting){
+characterIndex--;
+typewriterWord.textContent=currentWord.substring(0,characterIndex);
+
+if(characterIndex<=0){
+deleting=false;
+wordIndex=(wordIndex+1)%typewriterWords.length;
+setTimeout(runTypewriter,350);
+return;
+}
+
+setTimeout(runTypewriter,65);
+}else{
+const nextWord=typewriterWords[wordIndex];
+characterIndex++;
+typewriterWord.textContent=nextWord.substring(0,characterIndex);
+
+if(characterIndex>=nextWord.length){
+deleting=true;
+setTimeout(runTypewriter,1600);
+return;
+}
+
+setTimeout(runTypewriter,105);
+}
+}
+
+setTimeout(runTypewriter,1800);
+}
+
+/* BANNER ROTATION */
+const bannerSlides=Array.from(document.querySelectorAll('.banner-slide'));
+const bannerDots=Array.from(document.querySelectorAll('.banner-dot'));
+let currentBannerIndex=0;
 
 function showBannerSlide(index){
-  currentBannerIndex = (index + bannerSlides.length) % bannerSlides.length;
-  bannerSlides.forEach((slide, idx) => {
-    slide.classList.toggle('active', idx === currentBannerIndex);
-  });
-  bannerDots.forEach((dot, idx) => {
-    dot.classList.toggle('active', idx === currentBannerIndex);
-  });
-}
+currentBannerIndex=(index+bannerSlides.length)%bannerSlides.length;
 
-bannerDots.forEach(dot => {
-  dot.addEventListener('click', () => {
-    showBannerSlide(Number(dot.dataset.slide));
-  });
+bannerSlides.forEach((slide,idx)=>{
+slide.classList.toggle('active',idx===currentBannerIndex);
 });
 
-setInterval(() => {
-  showBannerSlide(currentBannerIndex + 1);
-}, 5000);
+bannerDots.forEach((dot,idx)=>{
+dot.classList.toggle('active',idx===currentBannerIndex);
+});
+}
 
-/* Gallery Lightbox Preview */
-const galleryModal = document.getElementById('galleryModal');
-const galleryModalImg = document.getElementById('galleryModalImg');
-const galleryModalClose = document.getElementById('galleryModalClose');
+bannerDots.forEach(dot=>{
+dot.addEventListener('click',()=>{
+showBannerSlide(Number(dot.dataset.slide));
+});
+});
 
-document.querySelectorAll('.logo-tile').forEach(tile => {
-  tile.addEventListener('click', () => {
-    galleryModalImg.src = tile.dataset.img;
-    galleryModal.classList.add('open');
-  });
+if(!reducedMotion){
+setInterval(()=>{
+showBannerSlide(currentBannerIndex+1);
+},5000);
+}
+
+/* DESIGN CLIENT COUNTER */
+const clientCount=document.getElementById('clientCount');
+
+if(clientCount){
+clientCount.textContent='6';
+}
+
+/* GALLERY LIGHTBOX */
+const galleryModal=document.getElementById('galleryModal');
+const galleryModalImg=document.getElementById('galleryModalImg');
+const galleryModalClose=document.getElementById('galleryModalClose');
+
+document.querySelectorAll('.logo-tile').forEach(tile=>{
+tile.addEventListener('click',()=>{
+galleryModalImg.src=tile.dataset.img;
+galleryModal.classList.add('open');
+});
 });
 
 function closeGalleryModal(){
-  galleryModal.classList.remove('open');
+galleryModal.classList.remove('open');
+galleryModalImg.src='';
 }
 
-galleryModalClose.addEventListener('click', closeGalleryModal);
-galleryModal.addEventListener('click', (e) => {
-  if(e.target === galleryModal) closeGalleryModal();
+galleryModalClose.addEventListener('click',closeGalleryModal);
+
+galleryModal.addEventListener('click',(event)=>{
+if(event.target===galleryModal) closeGalleryModal();
 });
-document.addEventListener('keydown', (e) => {
-  if(e.key === 'Escape' && galleryModal.classList.contains('open')) closeGalleryModal();
+
+document.addEventListener('keydown',(event)=>{
+if(event.key==='Escape'&&galleryModal.classList.contains('open')){
+closeGalleryModal();
+}
 });
 </script>
+
 </body>
 </html>
